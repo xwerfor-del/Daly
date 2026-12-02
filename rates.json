@@ -2,25 +2,25 @@
   "source": "sp-today",
   "city": "damascus",
   "unit": "new SYP per 1 unit",
-  "fetchedAt": "2026-12-02T12:56:37.653Z",
+  "fetchedAt": "2026-12-02T15:11:46.980Z",
   "syp": {
     "USD": {
       "buy": 155.75,
       "sell": 156.5,
       "mid": 156.13,
-      "updated_at": "2026-12-02T15:33:24+03:00"
+      "updated_at": "2026-12-02T16:45:34+03:00"
     },
     "EUR": {
       "buy": 169.4,
       "sell": 171.6,
       "mid": 170.5,
-      "updated_at": "2026-12-02T15:34:03+03:00"
+      "updated_at": "2026-12-02T16:46:03+03:00"
     },
     "KWD": {
       "buy": 494.11,
       "sell": 501.51,
       "mid": 497.81,
-      "updated_at": "2026-12-02T15:34:03+03:00"
+      "updated_at": "2026-12-02T16:46:03+03:00"
     }
   },
   "history": {
