@@ -378,6 +378,32 @@ body.auth-lock{overflow:hidden}
 
 /* print */
 #print-area{display:none}
+.t-sn{background:#EAF1FB;color:#2F5D9A}[data-theme="dark"] .t-sn{background:#15243A;color:#9DB9E8}
+.av-sn{background:#EAF1FB!important;color:#2F5D9A!important}.av-sn.sn-dayn{background:var(--out-soft)!important;color:var(--out)!important}.av-sn.sn-qabd{background:var(--in-soft)!important;color:var(--in)!important}.av-sn.sn-amana{background:#FFF1DC!important;color:#9A6A12!important}
+[data-theme="dark"] .av-sn.sn-amana{background:#33270F!important;color:#E8C27A!important}
+.pill.sn-qabd{background:var(--in-soft);color:var(--in)}.pill.sn-dayn{background:var(--out-soft);color:var(--out)}.pill.sn-amana{background:#FFF1DC;color:#9A6A12}
+.sn-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.sn-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sn-type{border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:12px 8px;text-align:center;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.sn-type b{font-size:15px}.sn-type small{font-size:11px;color:var(--muted);line-height:1.35}
+.sn-type[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px var(--in-soft)}
+.sn-type.sn-dayn[aria-pressed=true]{border-color:var(--out);box-shadow:0 0 0 3px var(--out-soft)}.sn-type.sn-amana[aria-pressed=true]{border-color:#C39A44;box-shadow:0 0 0 3px #FFF1DC}
+.sn-words{margin:-6px 0 14px;font-size:13px;color:var(--muted);min-height:1em}
+.sn-warn{display:flex;gap:10px;align-items:flex-start;background:#FFF6E5;color:#7A5410;border:1px solid #F0D9A8;border-radius:var(--r-md);padding:12px;font-size:13px;line-height:1.6;margin:0 0 14px}
+[data-theme="dark"] .sn-warn{background:#2B220F;color:#E8C27A;border-color:#4A3A18}.sn-warn svg{flex:none;width:20px;height:20px;margin-top:2px}
+.sn-prev{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px;box-shadow:var(--shadow);margin-bottom:16px;min-height:200px;display:flex;align-items:center;justify-content:center}
+.sn-prev img{width:100%;height:auto;display:block;border-radius:10px}.sn-load{color:var(--muted);font-size:14px}
+.sn-sigs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sn-sig{border:1.5px dashed var(--line);background:var(--card);border-radius:var(--r-md);padding:12px;text-align:right;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px;min-height:110px;cursor:pointer}
+.sn-sig.ok{border-style:solid;border-color:var(--in)}.sn-sig img{max-width:100%;height:46px;object-fit:contain;align-self:center;margin-top:4px}
+[data-theme="dark"] .sn-sig img{filter:invert(1)}
+.sn-sl{font-size:12px;color:var(--muted)}.sn-cta{margin-top:auto;color:var(--green2);font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px}.sn-cta svg{width:16px;height:16px}
+.sn-out{margin-top:16px}
+.sn-pad{position:relative;border:1.5px dashed var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden}
+.sn-pad canvas{display:block;touch-action:none}.sn-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa;pointer-events:none;font-size:15px}
+.sn-card{min-width:0;overflow:hidden}.sn-card .wc-top{min-width:0}.sn-card .mid{min-width:0;flex:1}.sn-card .mid b,.sn-card .mid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn-card .wc-foot{gap:10px}.sn-card .wc-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sn-card .wc-foot b{flex:none}.sn-card .pill{flex:none}
+
 @media print{
   body{background:#fff!important;color:#000!important}
   body>*:not(#print-area){display:none!important}
@@ -1424,7 +1450,7 @@ function toast(msg){
    STATE
    ===================================================== */
 const S = {
-  user:null, people:{}, debts:{}, inst:{}, jam:{}, bud:{}, loaded:{people:false, debts:false, inst:false, jam:false, bud:false},
+  user:null, people:{}, debts:{}, inst:{}, jam:{}, bud:{}, sanad:{}, loaded:{people:false, debts:false, inst:false, jam:false, bud:false, sanad:false},
   global:null, api:ls.get('daly_api_rates', null), spt:ls.get('daly_spt', null),
   prefs: Object.assign({theme:'auto', totalCur:'USD', sypOwn:null, sort:'recent'}, ls.get('daly_prefs', {})),
   ui:{filter:'all', q:''}
@@ -1595,7 +1621,7 @@ function LocalBackend(){
     async setName(name){ const me = current(); const us = users(); us[me.email].name = name; ls.set('daly_demo_users', us); S.user.name = name; },
     watch(u, cb){
       dataCb = cb; const d = ls.get(key(u), {people:{}, debts:{}});
-      setTimeout(() => { ['people', 'debts', 'inst', 'jam', 'bud'].forEach(c => cb(c, Object.values(d[c] || {}))); }, 0);
+      setTimeout(() => { ['people', 'debts', 'inst', 'jam', 'bud', 'sanad'].forEach(c => cb(c, Object.values(d[c] || {}))); }, 0);
       return () => { dataCb = null; };
     },
     async put(u, col, obj){ const d = ls.get(key(u), {people:{}, debts:{}}); d[col] = d[col] || {}; d[col][obj.id] = obj; ls.set(key(u), d); dataCb && dataCb(col, Object.values(d[col])); },
@@ -1645,7 +1671,7 @@ async function FirebaseBackend(){
       await authM.reauthenticateWithCredential(u, authM.EmailAuthProvider.credential(u.email, pass));
       const id = u.uid;
       for (const p of Object.values(S.people || {})) if (p.share){ try{ await fs.deleteDoc(fs.doc(db, 'shares', p.share)); }catch(e){ console.warn(e); } }
-      for (const col of ['people', 'debts', 'receipts', 'inst', 'jam', 'bud']){
+      for (const col of ['people', 'debts', 'receipts', 'inst', 'jam', 'bud', 'sanad']){
         const q = await fs.getDocs(fs.collection(db, 'users', id, col));
         let batch = fs.writeBatch(db), n = 0;
         for (const d of q.docs){ batch.delete(d.ref); if (++n % 400 === 0){ await batch.commit(); batch = fs.writeBatch(db); } }
@@ -1664,7 +1690,7 @@ async function FirebaseBackend(){
     },
     async setName(name){ await authM.updateProfile(auth.currentUser, {displayName:name}); S.user.name = name; fs.setDoc(fs.doc(db, 'users', S.user.uid), {name}, {merge:true}).catch(()=>{}); },
     watch(u, cb){
-      const subs = ['people','debts','inst','jam','bud'].map(col => fs.onSnapshot(fs.collection(db, 'users', u, col),
+      const subs = ['people','debts','inst','jam','bud','sanad'].map(col => fs.onSnapshot(fs.collection(db, 'users', u, col),
         snap => cb(col, snap.docs.map(d => d.data())),
         e => { console.error(e); toast('تعذّر تحميل البيانات: تحقّق من قواعد Firestore'); cb(col, []); }));
       return () => subs.forEach(f => f());
@@ -2192,10 +2218,10 @@ function setTab(name){ $$('#tabbar a').forEach(a => { if (a.dataset.tab === name
 function render(){
   if (!S.user || shareOpen) return;
   const r = route();
-  const views = {home:vHome, people:vPeople, person:vPerson, debt:vDebt, add:vAdd, edit:vAdd, convert:vConvert, settings:vSettings, trash:vTrash, admin:vAdmin, report:vReport, tools:vTools, alerts:vAlerts, inst:vInst, instv:vInstV, instf:vInstF, instt:vInstT, jam:vJam, jamv:vJamV, jamf:vJamF, jamt:vJamT, bud:vBud, budf:vBudF, shield:vShield, ai:vAI};
+  const views = {home:vHome, people:vPeople, person:vPerson, debt:vDebt, add:vAdd, edit:vAdd, convert:vConvert, settings:vSettings, trash:vTrash, admin:vAdmin, report:vReport, tools:vTools, alerts:vAlerts, inst:vInst, instv:vInstV, instf:vInstF, instt:vInstT, jam:vJam, jamv:vJamV, jamf:vJamF, jamt:vJamT, bud:vBud, budf:vBudF, shield:vShield, ai:vAI, sanad:vSanad, sanadf:vSanadF, sanadv:vSanadV};
   const fn = views[r.name] || vHome;
   formShown = (r.name === 'add' || r.name === 'edit') && (r.name === 'add' || dataReady());
-  const tabs = {home:'home', people:'people', person:'people', debt:'people', add:'add', edit:'add', convert:'tools', tools:'tools', inst:'tools', instv:'tools', instf:'tools', instt:'tools', jam:'tools', jamv:'tools', jamf:'tools', jamt:'tools', bud:'tools', budf:'tools', shield:'tools', ai:'tools', alerts:'home', settings:'settings', trash:'settings', admin:'settings', report:'home'};
+  const tabs = {home:'home', people:'people', person:'people', debt:'people', add:'add', edit:'add', convert:'tools', tools:'tools', inst:'tools', instv:'tools', instf:'tools', instt:'tools', jam:'tools', jamv:'tools', jamf:'tools', jamt:'tools', bud:'tools', budf:'tools', shield:'tools', ai:'tools', alerts:'home', settings:'settings', trash:'settings', admin:'settings', report:'home', sanad:'tools', sanadf:'tools', sanadv:'tools'};
   setTab(tabs[r.name] || 'home');
   const v = $('#view');
   const keepScroll = render._last === location.hash;
@@ -2643,6 +2669,7 @@ function vTools(){
     ${card('#/inst', 'cal', 't-in', L('التقسيط', 'Instalments'), L('عملاؤك وأقساطهم بمواعيدها', 'Customers and their instalments on time'), ik, false, ikc)}
     ${card('#/jam', 'cycle', 't-jm', L('الجمعيات', 'Savings circles'), L('الأدوار والدفعات وتذكير المتأخرين', 'Turns, payments and reminders'), jk)}
     ${card('#/bud', 'wallet', 't-bd', L('الميزانية', 'Budget'), L('كم تحتاج في الشهر، وأين تذهب مصاريفك', 'What you need each month and where it goes'), bk)}
+    ${card('#/sanad', 'file', 't-sn', L('السندات', 'Vouchers'), L('سند قبض أو دين أو أمانة، موقّع وجاهز للطباعة', 'Receipt, debt or trust voucher, signed and print-ready'), S.loaded.sanad && wList('sanad').length ? L(`${wList('sanad').length} سندات`, `${wList('sanad').length} vouchers`) : L('اكتب أول سند', 'Write your first one'))}
     ${card('#/shield', 'shield', 't-sh', L('درع الليرة', 'Lira shield'), L('القيمة الحقيقية لديونك أمام سعر الصرف', 'The real value of your debts against the rate'), sk)}
     ${card('#/ai', 'spark', 't-ai', L('المساعد الذكي', 'Smart assistant'), L('صوّر دفترك الورقي، أو سجّل بصوتك', 'Snap your paper notebook, or record by voice'), L('صوّر · احكِ · اسأل ✨', 'Snap · speak · ask ✨'))}
   </div>`;
@@ -4775,7 +4802,8 @@ const GUIDE = `دليل استخدام موقع «دلي» (دفتر ديون). 
 [debt] صفحة الدين: المبلغ الأصلي والمدفوع والمتبقي، أزرار «سداد جزء» و«خصم جزء» و«زيادة» و«تسجيل سداد كامل المبلغ»، «صور وإيصالات» لإرفاق صورة وصل، تعديل الدين، حذفه (ينتقل للسلة). الدين بالليرة تظهر تحته بطاقة «درع الليرة».
 [trash] سلة المحذوفات (من حسابي): المحذوفات تبقى 30 يوماً، ويمكن «استرجاع» عنصر أو «استرجاع الكل» أو «حذف الكل نهائياً». للتقسيط والجمعيات سلة خاصة داخل كل منهما.
 [report] الجرد الكامل: ملخص كل الديون حسب العملة مع ملف PDF. وفي حسابي أيضاً «تنزيل نسخة Excel» (CSV).
-[tools] الأدوات: الصرف، التقسيط، الجمعيات، الميزانية، درع الليرة، المساعد الذكي.
+[tools] الأدوات: الصرف، التقسيط، الجمعيات، الميزانية، السندات، درع الليرة، المساعد الذكي.
+[sanad] السندات: أداة مستقلة عن الديون. سند جديد: النوع (سند قبض = إثبات استلام مبلغ، سند دين = إقرار بدين مع تاريخ سداد اختياري، سند أمانة = مبلغ محفوظ يُعاد عند الطلب وعدم إعادته قد يصبح قضية خيانة أمانة)، العملة، المبلغ (يُكتب بالحروف تلقائياً)، اسم الطرفين ورقم الهوية اختياري، التاريخ، السبب، المكان، شاهدان اختياريان. صفحة السند: معاينة، توقيع كل طرف بإصبعه على الجوال، «تنزيل PDF» و«صورة للواتساب»، رمز QR ورمز تحقق، وتسجيل «مسدَّد» أو «أُعيدت الأمانة». للحجية الكاملة يُطبع ويوقَّع باليد.
 [convert] الصرف: تحويل بين الدولار والليرة واليورو والدينار بسعر السوق مع مصدره ووقته.
 [inst] التقسيط: منفصل عن الديون. تبويبان: «لي · عملائي» و«عليّ · أقساطي». تقسيط جديد: الاسم، البضاعة، المبلغ الكلي، دفعة أولى اختيارية، عدد الأقساط الشهرية، موعد أول قسط، مع معاينة فورية. اضغط أي قسط لتسجيل استلامه أو دفعه أو إلغاء التسجيل أو تعديل مبلغه وموعده. تعديل الخطة يحتفظ بالأقساط المدفوعة. تذكير واتساب للعميل.
 [jam] الجمعيات: الاسم، العملة، القسط الشهري لكل عضو، شهر البداية، الأعضاء بترتيب الأدوار (أسهم للترتيب، قرعة 🎲، زر «أنا»). صفحة الجمعية: شريط الأشهر، من يقبض هذا الشهر، اضغط العضو لتسجيل دفعته، «ذكّر من لم يدفع بالواتساب». زر خيارات: تعديل، «بدء دورة جديدة» (يمسح الدفعات)، «استرجاع كل الدفعات» خلال 30 يوماً، حذف.
@@ -4793,6 +4821,7 @@ const AI_LINKS = {
   inst:['#/inst', 'التقسيط', 'Instalments'], instnew:['#/instf/new', 'تقسيط جديد', 'New plan'],
   jam:['#/jam', 'الجمعيات', 'Circles'], jamnew:['#/jamf/new', 'جمعية جديدة', 'New circle'],
   bud:['#/bud', 'الميزانية', 'Budget'], budnew:['#/budf', 'إعداد الميزانية', 'Set up budget'],
+  sanad:['#/sanad', 'السندات', 'Vouchers'], sanadnew:['#/sanadf/new', 'سند جديد', 'New voucher'],
   shield:['#/shield', 'درع الليرة', 'Lira shield'], alerts:['#/alerts', 'التنبيهات', 'Alerts'],
   settings:['#/settings', 'حسابي', 'Account'], trash:['#/trash', 'سلة المحذوفات', 'Trash'], report:['#/report', 'الجرد الكامل', 'Full summary'],
   privacy:['#/privacy', 'الخصوصية', 'Privacy'], tutorial:['act:tutorial', 'طريقة الاستخدام', 'How to use'], install:['act:install', 'تثبيت دلي', 'Install Daly']
@@ -5179,16 +5208,388 @@ const AIACT = {
 };
 const AIFORMS = { aiAsk: () => { const q = $('#ai-q'); const v = q.value; q.value = ''; aiAsk(v); } };
 
-Object.assign(ACT, WACT, AIACT); Object.assign(FORMS, WFORMS, AIFORMS);
+/* =====================================================
+   📄 السندات: سند قبض، سند دين، سند أمانة (أداة مستقلة)
+   ===================================================== */
+const QR = (() => {
+  const EXP = new Array(512), LOG = new Array(256);
+  { let x = 1; for (let i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; } for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255]; }
+  const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+  const gen = d => { let p = [1]; for (let i = 0; i < d; i++){ const q = new Array(p.length + 1).fill(0); for (let j = 0; j < p.length; j++){ q[j] ^= p[j]; q[j + 1] ^= mul(p[j], EXP[i]); } p = q; } return p; };
+  const rem = (data, d) => { const g = gen(d), r = new Array(d).fill(0); for (const b of data){ const f = b ^ r.shift(); r.push(0); for (let i = 0; i < d; i++) r[i] ^= mul(g[i + 1], f); } return r; };
+  // مستوى تصحيح M، الإصدارات 1 إلى 20
+  const ECC = [0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26];
+  const BLK = [0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+  const raw = v => { let r = (16 * v + 128) * v + 64; if (v >= 2){ const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCap = v => Math.floor(raw(v) / 8) - ECC[v] * BLK[v];
+  const alignPos = v => { if (v === 1) return []; const n = Math.floor(v / 7) + 2, size = v * 4 + 17, step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2; const r = [6]; for (let p = size - 7; r.length < n; p -= step) r.splice(1, 0, p); return r; };
+  function encode(text){
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1; for (; v <= 20; v++){ const cc = v <= 9 ? 8 : 16; if (4 + cc + bytes.length * 8 <= dataCap(v) * 8) break; }
+    if (v > 20) throw new Error('qr-too-long');
+    const cc = v <= 9 ? 8 : 16, cap = dataCap(v) * 8, bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, cc); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap - bits.length)); while (bits.length % 8) bits.push(0);
+    for (let p = 0xEC; bits.length < cap; p ^= 0xEC ^ 0x11) put(p, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8){ let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    const nb = BLK[v], el = ECC[v], rc = Math.floor(raw(v) / 8), ns = nb - rc % nb, sl = Math.floor(rc / nb), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++){ const len = sl - el + (i < ns ? 0 : 1); const d = data.slice(k, k + len); k += len; const e = rem(d, el); if (i < ns) d.push(0); blocks.push(d.concat(e)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) for (let j = 0; j < nb; j++) if (i !== sl - el || j >= ns) cw.push(blocks[j][i]);
+    const size = v * 4 + 17, M = [], F = [];
+    for (let y = 0; y < size; y++){ M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+    const setF = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for (let i = 0; i < size; i++){ setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([x, y]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++){ const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy; if (xx >= 0 && xx < size && yy >= 0 && yy < size) setF(xx, yy, d !== 2 && d !== 4); } });
+    const ap = alignPos(v), na = ap.length;
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++){ if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const fmtBits = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412;
+      const g = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) setF(8, i, g(i)); setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8)); for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) setF(8, size - 15 + i, g(i)); setF(8, size - 8, true); };
+    fmtBits(0);
+    if (v >= 7){ let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (v << 12) | r; for (let i = 0; i < 18; i++){ const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit); } }
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2){ if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++){ const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && i < cw.length * 8){ M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; } } }
+    const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, x => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+    const apply = k => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASK[k](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => { let p = 0, dark = 0;
+      for (let a = 0; a < size; a++){ let rr = 1, rc2 = 1; for (let b = 1; b < size; b++){
+        if (M[a][b] === M[a][b - 1]){ rr++; if (rr === 5) p += 3; else if (rr > 5) p++; } else rr = 1;
+        if (M[b][a] === M[b - 1][a]){ rc2++; if (rc2 === 5) p += 3; else if (rc2 > 5) p++; } else rc2 = 1; } }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++){ const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (M[y][x]) dark++;
+      return p + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; };
+    let best = 0, bp = Infinity;
+    for (let k = 0; k < 8; k++){ apply(k); fmtBits(k); const p = penalty(); if (p < bp){ bp = p; best = k; } apply(k); }
+    apply(best); fmtBits(best);
+    return M;
+  }
+  function draw(c, text, x, y, px){
+    const M = encode(text), n = M.length, q = 4, s = Math.max(1, Math.floor(px / (n + q * 2))), o = Math.floor((px - s * (n + q * 2)) / 2);
+    c.fillStyle = '#fff'; c.fillRect(x, y, px, px); c.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (M[r][k]) c.fillRect(x + o + (k + q) * s, y + o + (r + q) * s, s, s);
+  }
+  return {encode, draw};
+})();
+
+/* المبلغ بالحروف */
+const WORDS = (() => {
+  const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+  const tens = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+  const hund = ['', 'مئة', 'مئتان', 'ثلاثمئة', 'أربعمئة', 'خمسمئة', 'ستمئة', 'سبعمئة', 'ثمانمئة', 'تسعمئة'];
+  const scales = [null, ['ألف', 'ألفان', 'آلاف', 'ألفاً'], ['مليون', 'مليونان', 'ملايين', 'مليوناً'], ['مليار', 'ملياران', 'مليارات', 'ملياراً']];
+  const u1000 = n => { const h = Math.floor(n / 100), r = n % 100, p = []; if (h) p.push(hund[h]); if (r){ if (r < 20) p.push(ones[r]); else { const u = r % 10; p.push((u ? ones[u] + ' و' : '') + tens[Math.floor(r / 10)]); } } return p.join(' و'); };
+  function ar(n){
+    n = Math.floor(Math.abs(n)); if (!n) return 'صفر';
+    const g = []; for (let i = 0; n > 0; i++, n = Math.floor(n / 1000)) g.push([n % 1000, i]);
+    return g.reverse().filter(([c]) => c).map(([c, i]) => { if (!i) return u1000(c); const s = scales[i]; if (c === 1) return s[0]; if (c === 2) return s[1];
+      const t = c % 100; return u1000(c) + ' ' + (t >= 3 && t <= 10 ? s[2] : t >= 11 ? s[3] : s[0]); }).join(' و');
+  }
+  const e1 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const e10 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const eu = n => { const h = Math.floor(n / 100), r = n % 100, p = []; if (h) p.push(e1[h] + ' hundred'); if (r) p.push(r < 20 ? e1[r] : e10[Math.floor(r / 10)] + (r % 10 ? '-' + e1[r % 10] : '')); return p.join(' and '); };
+  function en(n){ n = Math.floor(Math.abs(n)); if (!n) return 'zero'; const sc = ['', ' thousand', ' million', ' billion'], g = []; for (let i = 0; n > 0; i++, n = Math.floor(n / 1000)) if (n % 1000) g.unshift(eu(n % 1000) + sc[i]); return g.join(' '); }
+  const CN = {SYP:['ليرة سورية', 'Syrian pounds'], USD:['دولار أمريكي', 'US dollars'], EUR:['يورو', 'euros'], KWD:['دينار كويتي', 'Kuwaiti dinars']};
+  function money(a, cur, lang){
+    const whole = Math.floor(a + 1e-9), frac = Math.round((a - whole) * 100);
+    if (lang === 'en') return `${en(whole)} ${CN[cur][1]}${frac ? ` and ${frac}/100` : ''} only`;
+    return `فقط ${ar(whole)} ${CN[cur][0]}${frac ? ` و${frac} من مئة` : ''} لا غير`;
+  }
+  return {ar, en, money};
+})();
+
+const SN = {
+  T: {
+    qabd:{ar:'سند قبض', en:'Receipt voucher', a:['المستلم', 'Receiver'], b:['الدافع', 'Payer'], d:['إثبات أنك استلمت مبلغاً من شخص', 'Proof that money was received'], done:null},
+    dayn:{ar:'سند دين', en:'Debt acknowledgment', a:['المدين', 'Debtor'], b:['الدائن', 'Creditor'], d:['إقرار بأن شخصاً مدين لآخر بمبلغ', 'Someone owes someone an amount'], done:['مسدَّد', 'Paid']},
+    amana:{ar:'سند أمانة', en:'Trust receipt', a:['المستلم (الأمين)', 'Trustee'], b:['صاحب المال', 'Owner'], d:['مبلغ محفوظ عند شخص يُعاد عند الطلب', 'Money held in trust, returned on demand'], done:['أُعيدت الأمانة', 'Returned']}
+  },
+  COLOR: {qabd:'#157F50', dayn:'#BF3D35', amana:'#9A6A12'},
+  list: () => wList('sanad').sort((a, b) => (b.no || 0) - (a.no || 0)),
+  serial: s => `${(s.date || '').slice(0, 4)}-${String(s.no || 0).padStart(4, '0')}`,
+  nextNo: () => Object.values(S.sanad || {}).reduce((m, x) => Math.max(m, +x.no || 0), 0) + 1,
+  hash(s){ const t = [s.type, s.no, s.date, s.cur, s.amount, s.a && s.a.name, s.a && s.a.idno, s.b && s.b.name, s.b && s.b.idno, s.due, s.purpose].join('|');
+    let h = 0x811c9dc5; for (const ch of new TextEncoder().encode(t)){ h ^= ch; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).toUpperCase().padStart(8, '0'); },
+  signed: s => !!(s.sig && s.sig.a),
+  body(s){
+    const amt = fmt(s.amount, s.cur), w = WORDS.money(s.amount, s.cur), a = s.a.name, b = s.b.name;
+    const ida = s.a.idno ? ` (رقم الهوية ${s.a.idno})` : '', idb = s.b.idno ? ` (رقم الهوية ${s.b.idno})` : '';
+    const why = s.purpose ? `، وذلك ${s.purpose}` : '';
+    if (s.type === 'qabd') return `أقرّ أنا الموقّع أدناه ${a}${ida} بأنني استلمت من السيد/ة ${b}${idb} مبلغاً وقدره ${amt} (${w})${why}، وهذا إقرار مني بالاستلام.`;
+    if (s.type === 'dayn') return `أقرّ أنا الموقّع أدناه ${a}${ida} بأن في ذمتي للسيد/ة ${b}${idb} مبلغاً وقدره ${amt} (${w})${why}، وأتعهد بسداده كاملاً${s.due ? ` في موعد أقصاه ${dateAr(s.due)}` : ' عند الطلب'}.`;
+    return `أقرّ أنا الموقّع أدناه ${a}${ida} بأنني استلمت من السيد/ة ${b}${idb} مبلغاً وقدره ${amt} (${w}) على سبيل الأمانة${why}، وأتعهد بإعادته إليه كاملاً عند أول طلب، ولا يحق لي التصرف به.`;
+  },
+  qrText: s => `دلي Daly · ${SN.T[s.type].ar} رقم ${SN.serial(s)}\nالمبلغ: ${fmt(s.amount, s.cur)}\nالتاريخ: ${s.date}\n${SN.T[s.type].a[0]}: ${s.a.name}\n${SN.T[s.type].b[0]}: ${s.b.name}\nرمز التحقق: ${SN.hash(s)}`
+};
+
+/* رسم السند كصفحة A4 */
+const sigImgs = {};
+function sigImg(src){ if (!src) return Promise.resolve(null); if (sigImgs[src]) return sigImgs[src]; return sigImgs[src] = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; }); }
+async function sanadCanvas(s){
+  try{ if (document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const W = 1240, H = 1754, M = 90, R = W - M, T = SN.T[s.type], col = SN.COLOR[s.type];
+  const FONT = "'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif", LOGO = "'Aref Ruqaa', 'Amiri', serif";
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  const txt = (t, x, y, size, color = '#111', weight = 400, align = 'right', font = FONT, dir = 'rtl') => { c.font = `${weight} ${size}px ${font}`; c.fillStyle = color; c.textAlign = align; c.direction = dir; c.fillText(String(t), x, y); };
+  const line = (x1, y1, x2, y2, color, w, dash) => { c.save(); c.strokeStyle = color; c.lineWidth = w; if (dash) c.setLineDash(dash); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+  const wrap = (t, size, weight, maxW) => { c.font = `${weight} ${size}px ${FONT}`; const out = []; let cur = ''; String(t).split(/\s+/).forEach(w => { const tryL = cur ? cur + ' ' + w : w; if (c.measureText(tryL).width > maxW && cur){ out.push(cur); cur = w; } else cur = tryL; }); if (cur) out.push(cur); return out; };
+  const rr = (x, y, w, h, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
+  // إطار
+  c.strokeStyle = col; c.lineWidth = 4; rr(40, 40, W - 80, H - 80, 24); c.stroke();
+  c.strokeStyle = '#e6e1d6'; c.lineWidth = 1.5; rr(54, 54, W - 108, H - 108, 18); c.stroke();
+  let y = M + 10;
+  // الترويسة
+  txt('دلي', R, y + 70, 76, '#0F3D2E', 700, 'right', LOGO);
+  c.font = `700 76px ${LOGO}`; const lw = c.measureText('دلي').width;
+  txt('Daly', R - lw - 18, y + 66, 40, '#C39A44', 700, 'right', LOGO, 'ltr');
+  txt(SN.serial(s), M, y + 34, 26, '#333', 700, 'left', FONT, 'ltr'); { c.font = `700 26px ${FONT}`; const sw = c.measureText(SN.serial(s)).width; txt('رقم السند:', M + sw + 10, y + 34, 26, '#333', 700, 'left'); }
+  txt(`التاريخ: ${dateAr(s.date)}`, M, y + 72, 24, '#444', 400, 'left');
+  if (s.place) txt(`المكان: ${s.place}`, M, y + 106, 24, '#444', 400, 'left');
+  y += 140; line(M, y, R, y, col, 5); y += 90;
+  txt(T.ar, W / 2, y, 64, col, 700, 'center'); y += 46;
+  txt(T.en.toUpperCase(), W / 2, y, 22, '#999', 600, 'center', FONT, 'ltr'); y += 50;
+  // المبلغ
+  c.fillStyle = '#FAF7F0'; rr(M, y, R - M, 170, 20); c.fill(); c.strokeStyle = '#e6e1d6'; c.lineWidth = 2; c.stroke();
+  txt('المبلغ', R - 30, y + 50, 24, '#777');
+  txt(fmt(s.amount, s.cur), W / 2, y + 82, 54, '#111', 700, 'center');
+  const wl = wrap(WORDS.money(s.amount, s.cur), 26, 500, R - M - 80);
+  wl.slice(0, 2).forEach((l, i) => txt(l, W / 2, y + 128 + i * 32, 26, '#444', 500, 'center'));
+  y += 170 + 70;
+  // نص الإقرار
+  wrap(SN.body(s), 30, 400, R - M - 20).forEach(l => { txt(l, R - 10, y, 30, '#1a1a1a'); y += 54; });
+  y += 20;
+  if (s.type === 'dayn' && s.due){ txt(`تاريخ الاستحقاق: ${dateAr(s.due)}`, R - 10, y, 28, '#BF3D35', 700); y += 54; }
+  // التواقيع: صف واحد (2 إلى 4 خانات) فوق رمز QR
+  const boxes = [['a', T.a[0], s.a.name], ['b', T.b[0], s.b.name]];
+  (s.w || []).forEach((w, i) => w && w.name && boxes.push(['w' + i, `الشاهد ${i ? 'الثاني' : 'الأول'}`, w.name]));
+  const qs = 300, qy = H - M - 40 - qs, n = boxes.length, gap = 24, bw = (R - M - gap * (n - 1)) / n, bh = 210;
+  y = Math.min(Math.max(y + 30, 1060), qy - 30 - bh);
+  for (let i = 0; i < n; i++){
+    const [k, label, name] = boxes[i], bx = R - (i + 1) * bw - i * gap, by = y;
+    c.strokeStyle = '#ddd'; c.lineWidth = 2; rr(bx, by, bw, bh, 16); c.stroke();
+    txt(label, bx + bw - 18, by + 38, 22, '#777');
+    let fs = 28; c.font = `700 ${fs}px ${FONT}`; while (fs > 18 && c.measureText(name || '').width > bw - 36){ fs -= 2; c.font = `700 ${fs}px ${FONT}`; }
+    txt(name || '', bx + bw - 18, by + 74, fs, '#111', 700);
+    const im = await sigImg(s.sig && s.sig[k]);
+    if (im){ const ih = 96, iw = Math.min(bw - 30, im.width * ih / im.height), ih2 = iw * im.height / im.width; c.drawImage(im, bx + (bw - iw) / 2, by + 92 + (ih - ih2) / 2, iw, ih2); }
+    else { line(bx + 24, by + bh - 34, bx + bw - 24, by + bh - 34, '#bbb', 2, [6, 6]); txt('التوقيع', bx + bw / 2, by + bh - 10, 20, '#aaa', 400, 'center'); }
+  }
+  // ختم الحالة
+  if (s.status === 'done' && T.done){
+    c.save(); c.translate(W / 2 + 230, 820); c.rotate(-0.22); c.strokeStyle = 'rgba(21,127,80,.75)'; c.lineWidth = 7; rr(-190, -60, 380, 120, 18); c.stroke();
+    txt(T.done[0], 0, 20, 58, 'rgba(21,127,80,.8)', 700, 'center'); if (s.doneAt) txt(dateAr(s.doneAt), 0, 52, 20, 'rgba(21,127,80,.8)', 400, 'center'); c.restore();
+  }
+  // QR + التذييل
+  try{ QR.draw(c, SN.qrText(s), M, qy, qs); }catch(e){ console.warn(e); }
+  txt('رمز التحقق', M + qs + 24, qy + 110, 22, '#777', 400, 'left');
+  txt(SN.hash(s), M + qs + 24, qy + 152, 34, '#111', 700, 'left', FONT, 'ltr');
+  txt('امسح الرمز لمطابقة المبلغ والأسماء', M + qs + 24, qy + 192, 20, '#999', 400, 'left');
+  line(M, H - M - 20, R, H - M - 20, '#e6e1d6', 1.5);
+  txt('حُرّر هذا السند عبر تطبيق دلي. للحجية الكاملة اطبعه ووقّعه باليد أمام الشهود.', R, H - M + 14, 20, '#888');
+  return cv;
+}
+
+/* ---------- قائمة السندات ---------- */
+let snFilter = 'all';
+function vSanad(){
+  topbar(L('السندات', 'Vouchers'), '#/tools');
+  if (!wReady('sanad')) return loading();
+  const all = SN.list(), list = snFilter === 'all' ? all : all.filter(s => s.type === snFilter);
+  const chip = (v, l) => `<button class="chip ${snFilter === v ? 'on' : ''}" data-act="snFilter" data-v="${v}" aria-pressed="${snFilter === v}">${l}</button>`;
+  return `${all.length ? `<div class="sn-chips">${chip('all', L('الكل', 'All'))}${chip('qabd', L('قبض', 'Receipts'))}${chip('dayn', L('دين', 'Debts'))}${chip('amana', L('أمانة', 'Trust'))}</div>` : ''}
+    ${list.length ? `<div class="wlist">${list.map((s, i) => { const T = SN.T[s.type], done = s.status === 'done' && T.done;
+      const pill = done ? `<span class="pill done">${L(T.done[0], T.done[1])}</span>` : !SN.signed(s) ? `<span class="pill mute">${L('بانتظار التوقيع', 'Awaiting signature')}</span>` : `<span class="pill sn-${s.type}">${L(T.ar, T.en)}</span>`;
+      return `<a class="wcard sn-card" href="#/sanadv/${esc(s.id)}" style="--d:${i}"><div class="wc-top"><span class="av av-sn sn-${s.type}">${icon('file')}</span>
+        <span class="mid"><b>${esc(s.a.name)} ← ${esc(s.b.name)}</b><span>${L(T.ar, T.en)} · <bdi dir="ltr">${SN.serial(s)}</bdi> · ${dateAr(s.date, {day:'numeric', month:'short', year:'numeric'})}</span></span>${pill}</div>
+        <div class="wc-foot"><span>${esc(s.purpose || '')}</span><b>${fmtH(s.amount, s.cur)}</b></div></a>`; }).join('')}</div>`
+    : all.length ? `<div class="empty"><p>${L('لا توجد سندات من هذا النوع.', 'No vouchers of this type.')}</p></div>`
+    : `<div class="empty"><div class="em">${icon('file')}</div><h3>${L('لا توجد سندات', 'No vouchers yet')}</h3><p>${L('اكتب سند قبض أو دين أو أمانة، ووقّعوا عليه من الجوال، ويطلع ملف PDF جاهز للطباعة.', 'Write a receipt, debt or trust voucher, sign it on the phone, and get a print-ready PDF.')}</p></div>`}
+    <a class="btn block brass wnew" href="#/sanadf/new">${icon('plus')} ${L('سند جديد', 'New voucher')}</a>`;
+}
+
+/* ---------- نموذج السند ---------- */
+let snForm = null;
+function vSanadF(r){
+  const editing = r.id && r.id !== 'new';
+  const s = editing ? S.sanad[r.id] : null;
+  if (editing && !wReady('sanad')){ topbar(L('تعديل', 'Edit'), '#/sanad'); return loading(); }
+  if (editing && (!s || s.deleted)){ topbar(L('غير موجود', 'Not found'), '#/sanad'); return `<div class="empty"><h3>${L('هذا السند غير موجود', 'This voucher does not exist')}</h3></div>`; }
+  snForm = editing ? {type:s.type, cur:s.cur} : {type:r.q.t && SN.T[r.q.t] ? r.q.t : 'qabd', cur:S.prefs.lastCur || 'SYP'};
+  topbar(editing ? L('تعديل السند', 'Edit voucher') : L('سند جديد', 'New voucher'), editing ? '#/sanadv/' + s.id : '#/sanad');
+  const v = (k, sub) => editing ? esc(sub ? (s[k] || {})[sub] || '' : s[k] || '') : '';
+  const types = Object.entries(SN.T).map(([k, T]) => `<button type="button" class="sn-type sn-${k}" data-v="${k}" aria-pressed="${snForm.type === k}"><b>${L(T.ar, T.en)}</b><small>${L(T.d[0], T.d[1])}</small></button>`).join('');
+  return `<form data-form="sanad" data-id="${editing ? esc(s.id) : ''}" novalidate autocomplete="off" class="wform">
+    <div class="field"><span>${L('نوع السند', 'Voucher type')}</span><div class="sn-types" id="sn-types">${types}</div></div>
+    <div class="field"><span>${L('العملة', 'Currency')}</span>${curSeg(snForm.cur)}</div>
+    <label class="field"><span>${L('المبلغ', 'Amount')}</span><input class="input big" id="sn-amt" inputmode="decimal" value="${editing ? esc(String(s.amount)) : ''}" placeholder="0" required></label>
+    <p class="sn-words" id="sn-words"></p>
+    <div class="grid2">
+      <label class="field"><span id="sn-la"></span><input class="input" id="sn-an" maxlength="60" value="${v('a', 'name')}" placeholder="${L('الاسم الكامل', 'Full name')}"></label>
+      <label class="field"><span>${L('رقم الهوية (اختياري)', 'ID number (optional)')}</span><input class="input" id="sn-ai" dir="ltr" value="${v('a', 'idno')}"></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span id="sn-lb"></span><input class="input" id="sn-bn" maxlength="60" value="${v('b', 'name')}" placeholder="${L('الاسم الكامل', 'Full name')}"></label>
+      <label class="field"><span>${L('رقم الهوية (اختياري)', 'ID number (optional)')}</span><input class="input" id="sn-bi" dir="ltr" value="${v('b', 'idno')}"></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>${L('تاريخ السند', 'Date')}</span><input class="input" id="sn-date" type="date" value="${editing ? esc(s.date) : today()}"></label>
+      <label class="field" id="sn-duef"><span>${L('تاريخ السداد (اختياري)', 'Due date (optional)')}</span><input class="input" id="sn-due" type="date" value="${v('due')}"></label>
+    </div>
+    <label class="field"><span>${L('السبب أو البيان (اختياري)', 'Purpose (optional)')}</span><input class="input" id="sn-why" maxlength="120" value="${v('purpose')}" placeholder="${L('مثلاً: ثمن سيارة، أجار شهر كانون الأول', 'e.g. price of a car, December rent')}"></label>
+    <label class="field"><span>${L('المكان (اختياري)', 'Place (optional)')}</span><input class="input" id="sn-place" value="${v('place')}" placeholder="${L('مثلاً: اللاذقية', 'e.g. Latakia')}"></label>
+    <div class="grid2">
+      <label class="field"><span>${L('الشاهد الأول (اختياري)', 'Witness 1 (optional)')}</span><input class="input" id="sn-w0" value="${editing ? esc(((s.w || [])[0] || {}).name || '') : ''}"></label>
+      <label class="field"><span>${L('الشاهد الثاني (اختياري)', 'Witness 2 (optional)')}</span><input class="input" id="sn-w1" value="${editing ? esc(((s.w || [])[1] || {}).name || '') : ''}"></label>
+    </div>
+    <div class="sn-warn" id="sn-warn" hidden>${icon('shield')}<span>${L('<b>انتبه:</b> سند الأمانة إذا لم تُرجَع الأمانة عند الطلب قد يتحول إلى قضية «خيانة أمانة» جزائية، وليس مجرد دين. لا تكتبه إلا على مبلغ استُلم فعلاً.', '<b>Note:</b> if a trust is not returned on demand it can become a criminal breach-of-trust case, not just a debt. Only write it for money actually received.')}</span></div>
+    ${editing && SN.signed(s) ? `<p class="hint">${L('تعديل السند يمسح التواقيع، ولازم توقّعوا من جديد.', 'Editing clears the signatures; you will need to sign again.')}</p>` : ''}
+    <div class="err" id="sn-err" role="alert"></div>
+    <button class="btn block brass" type="submit" style="min-height:54px;font-size:17px">${editing ? L('حفظ التعديل', 'Save changes') : L('حفظ وانتقل للتوقيع', 'Save and sign')}</button>
+  </form>`;
+}
+vSanadF.mount = () => {
+  const f = $('form[data-form=sanad]'); if (!f) return;
+  const upd = () => {
+    const T = SN.T[snForm.type];
+    $('#sn-la').textContent = L(`اسم ${T.a[0]}`, T.a[1] + ' name'); $('#sn-lb').textContent = L(`اسم ${T.b[0]}`, T.b[1] + ' name');
+    $('#sn-duef').hidden = snForm.type !== 'dayn'; $('#sn-warn').hidden = snForm.type !== 'amana';
+    $$('#sn-types button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === snForm.type)));
+    const a = toNum($('#sn-amt').value);
+    $('#sn-words').textContent = a > 0 ? WORDS.money(a, snForm.cur, I18N.lang) : '';
+  };
+  $('#sn-types').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; snForm.type = b.dataset.v; upd(); });
+  $('#sn-amt').addEventListener('input', upd);
+  bindSegs(f, snForm, upd);
+  upd();
+};
+async function submitSanad(f){
+  const err = $('#sn-err'); err.textContent = '';
+  const id = f.dataset.id, old = id ? S.sanad[id] : null;
+  const amount = toNum($('#sn-amt').value), an = $('#sn-an').value.trim(), bn = $('#sn-bn').value.trim(), date = $('#sn-date').value;
+  if (!(amount > 0)) return err.textContent = L('اكتب المبلغ.', 'Enter the amount.');
+  if (!an || !bn) return err.textContent = L('اكتب اسم الطرفين.', 'Enter both names.');
+  if (an === bn) return err.textContent = L('اسم الطرفين متشابه.', 'Both names are the same.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return err.textContent = L('اختر تاريخ السند.', 'Pick the date.');
+  if (snForm.type === 'amana' && !(old && old.type === 'amana')){
+    if (!await confirmBox(L('سند أمانة؟', 'Trust voucher?'), L('هذا السند يعني أن المبلغ ليس ملك المستلم، ويجب أن يُعاد عند الطلب. إذا لم يُعَد قد تصبح القضية جزائية. تأكد أن المبلغ استُلم فعلاً.', 'This means the money is not the receiver\'s and must be returned on demand. Failing to return it can become a criminal case. Make sure the money was actually received.'), L('فهمت، تابع', 'I understand'))) return;
+  }
+  const w = [$('#sn-w0').value.trim(), $('#sn-w1').value.trim()].map(n => n ? {name:n} : null);
+  const obj = Object.assign({}, old || {id:uid(), createdAt:Date.now(), deleted:false, no:SN.nextNo(), status:'open'}, {
+    type:snForm.type, cur:snForm.cur, amount:round(amount, CUR[snForm.cur].d), date,
+    due: snForm.type === 'dayn' ? $('#sn-due').value || '' : '', purpose:$('#sn-why').value.trim(), place:$('#sn-place').value.trim(),
+    a:{name:an, idno:$('#sn-ai').value.trim()}, b:{name:bn, idno:$('#sn-bi').value.trim()}, w
+  });
+  if (old && SN.hash(old) !== SN.hash(obj)) obj.sig = {};
+  if (!old) obj.sig = {};
+  S.prefs.lastCur = snForm.cur; try{ savePrefs(); }catch(e){}
+  save('sanad', obj); try{ SND.play('add'); }catch(e){}
+  toast(old ? L('حُفظ التعديل', 'Changes saved') : L('حُفظ السند، وقّعوا عليه الآن', 'Saved. Now sign it'));
+  go('#/sanadv/' + obj.id);
+}
+
+/* ---------- صفحة السند ---------- */
+function vSanadV(r){
+  const s = S.sanad[r.id];
+  if (!wReady('sanad')){ topbar(L('السندات', 'Vouchers'), '#/sanad'); return loading(); }
+  if (!s || s.deleted){ topbar(L('غير موجود', 'Not found'), '#/sanad'); return `<div class="empty"><h3>${L('هذا السند غير موجود', 'This voucher does not exist')}</h3></div>`; }
+  const T = SN.T[s.type]; topbar(`${L(T.ar, T.en)} \u2066${SN.serial(s)}\u2069`, '#/sanad');
+  const parties = [['a', T.a, s.a.name], ['b', T.b, s.b.name]];
+  (s.w || []).forEach((w, i) => w && w.name && parties.push(['w' + i, [i ? 'الشاهد الثاني' : 'الشاهد الأول', i ? 'Witness 2' : 'Witness 1'], w.name]));
+  const sg = s.sig || {};
+  return `<div class="sn-prev" id="sn-prev"><div class="sn-load">${L('يجهّز السند…', 'Preparing…')}</div></div>
+    <section class="sec"><div class="sec-h"><h2>${L('التواقيع', 'Signatures')}</h2><span class="muted">${parties.filter(p => sg[p[0]]).length} / ${parties.length}</span></div>
+      <div class="sn-sigs">${parties.map(([k, lab, name]) => `<button class="sn-sig ${sg[k] ? 'ok' : ''}" data-act="snSign" data-id="${esc(s.id)}" data-k="${k}">
+        <span class="sn-sl">${L(lab[0], lab[1])}${k === 'a' ? ' *' : ''}</span><b>${esc(name)}</b>${sg[k] ? `<img src="${sg[k]}" alt="">` : `<span class="sn-cta">${icon('edit')} ${L('وقّع هنا', 'Sign here')}</span>`}</button>`).join('')}</div>
+      <p class="hint">${L('كل طرف يوقّع بإصبعه على جوالك وهو حاضر. توقيع ' + T.a[0] + ' هو الأساسي.', 'Each party signs with a finger on your phone. The ' + T.a[1] + ' signature is the essential one.')}</p></section>
+    <div class="btns sn-out"><button class="btn brass" data-act="snPDF" data-id="${esc(s.id)}">${icon('pdf')} ${IS_IOS ? L('مشاركة / حفظ PDF', 'Share / save PDF') : L('تنزيل PDF', 'Download PDF')}</button>
+      <button class="btn soft" data-act="snImg" data-id="${esc(s.id)}">${icon('share')} ${L('صورة للواتساب', 'Image for WhatsApp')}</button></div>
+    ${T.done ? `<button class="btn block ${s.status === 'done' ? 'ghost' : ''}" data-act="snDone" data-id="${esc(s.id)}" style="margin-top:10px">${icon('check')} ${s.status === 'done' ? L('إلغاء: ' + T.done[0], 'Undo: ' + T.done[1]) : L('تسجيل: ' + T.done[0], 'Mark as ' + T.done[1].toLowerCase())}</button>` : ''}
+    <div class="actions wacts" style="margin-top:14px">
+      <a class="act" href="#/sanadf/${esc(s.id)}"><span class="ico">${icon('edit')}</span>${L('تعديل', 'Edit')}</a>
+      <button class="act" data-act="snDel" data-id="${esc(s.id)}"><span class="ico">${icon('trash')}</span>${L('حذف', 'Delete')}</button>
+    </div>
+    <p class="hint" style="margin-top:14px">${L('التوقيع على الجوال للتنظيم والتوثيق. للحجية القانونية الكاملة اطبع السند ووقّعوه باليد، ويُفضّل أمام شاهدين أو عند كاتب العدل للمبالغ الكبيرة.', 'Phone signatures are for record keeping. For full legal weight, print and sign by hand, ideally before two witnesses or a notary for large amounts.')}</p>`;
+}
+vSanadV.mount = r => {
+  const s = S.sanad[r.id]; if (!s) return;
+  const box = $('#sn-prev'), key = JSON.stringify(s);
+  sanadCanvas(s).then(cv => { if (!box.isConnected || JSON.stringify(S.sanad[r.id] || {}) !== key) return; box.innerHTML = `<img src="${cv.toDataURL('image/jpeg', .86)}" alt="${esc(SN.T[s.type].ar)}">`; })
+    .catch(e => { console.error(e); box.innerHTML = `<div class="sn-load">${L('تعذّر عرض السند', 'Could not render')}</div>`; });
+};
+
+function snSignSheet(s, k){
+  const T = SN.T[s.type];
+  const who = k === 'a' ? s.a.name : k === 'b' ? s.b.name : ((s.w || [])[+k.slice(1)] || {}).name;
+  const role = k === 'a' ? T.a[0] : k === 'b' ? T.b[0] : 'شاهد';
+  openSheet(`<h3>${L('توقيع', 'Signature')}: ${esc(who)}</h3>
+    <p class="sub">${esc(role)} · ${L(T.ar, T.en)} ${L('بمبلغ', 'for')} ${fmtH(s.amount, s.cur)}${k === 'a' && s.type === 'amana' ? `<br><b style="color:var(--out)">${L('بتوقيعك تقرّ أن المبلغ أمانة عندك وتعيده عند الطلب.', 'By signing you confirm the money is held in trust and will be returned on demand.')}</b>` : ''}</p>
+    <div class="sn-pad"><canvas id="sn-cv"></canvas><span class="sn-ph">${L('وقّع بإصبعك هنا', 'Sign with your finger')}</span></div>
+    <div class="btns" style="margin-top:12px"><button class="btn ghost" id="sn-clr">${L('امسح', 'Clear')}</button><button class="btn" id="sn-ok" disabled>${L('اعتماد التوقيع', 'Use signature')}</button></div>
+    ${s.sig && s.sig[k] ? `<p style="text-align:center;margin:10px 0 0"><button class="linkbtn" id="sn-rm">${L('حذف التوقيع الحالي', 'Remove current signature')}</button></p>` : ''}`, el => {
+    const cv = el.querySelector('#sn-cv'), pad = cv.parentNode, ph = el.querySelector('.sn-ph'), ok = el.querySelector('#sn-ok');
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = pad.clientWidth || 320, h = 200;
+    cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    const c = cv.getContext('2d'); c.scale(dpr, dpr); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#13233F'; c.lineWidth = 2.6;
+    let drawing = false, last = null, ink = 0, minX = w, minY = h, maxX = 0, maxY = 0;
+    const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); ph.hidden = true; });
+    cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = pos(e); c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(p[0], p[1]); c.stroke();
+      ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); ok.disabled = ink < 40; });
+    const end = () => { drawing = false; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.style.touchAction = 'none';
+    el.querySelector('#sn-clr').addEventListener('click', () => { c.clearRect(0, 0, w, h); ink = 0; ok.disabled = true; ph.hidden = false; minX = w; minY = h; maxX = maxY = 0; });
+    ok.addEventListener('click', () => {
+      const m = 8, x0 = Math.max(0, minX - m), y0 = Math.max(0, minY - m), x1 = Math.min(w, maxX + m), y1 = Math.min(h, maxY + m);
+      const out = document.createElement('canvas'), sc = Math.min(1, 520 / ((x1 - x0) * dpr)); out.width = Math.max(1, Math.round((x1 - x0) * dpr * sc)); out.height = Math.max(1, Math.round((y1 - y0) * dpr * sc));
+      out.getContext('2d').drawImage(cv, x0 * dpr, y0 * dpr, (x1 - x0) * dpr, (y1 - y0) * dpr, 0, 0, out.width, out.height);
+      const o = Object.assign({}, s, {sig:Object.assign({}, s.sig || {}, {[k]:out.toDataURL('image/png')})});
+      save('sanad', o); try{ SND.play('add'); }catch(e){}
+      closeSheet(() => { toast(L('حُفظ التوقيع', 'Signature saved')); render(); });
+    });
+    const rm = el.querySelector('#sn-rm');
+    if (rm) rm.addEventListener('click', () => { const sig = Object.assign({}, s.sig || {}); delete sig[k]; save('sanad', Object.assign({}, s, {sig})); closeSheet(() => render()); });
+  });
+}
+const snName = s => `${SN.T[s.type].ar} ${SN.serial(s)} - ${s.a.name}`.replace(/[\\/:*?"<>|]/g, '-');
+const SACT = {
+  snFilter: a => { snFilter = a.dataset.v; render(); },
+  snSign: a => { const s = S.sanad[a.dataset.id]; if (s) snSignSheet(s, a.dataset.k); },
+  snPDF: async a => {
+    const s = S.sanad[a.dataset.id]; if (!s) return;
+    if (!SN.signed(s) && !await confirmBox(L('السند غير موقّع', 'Not signed yet'), L(`لم يوقّع ${SN.T[s.type].a[0]} بعد. تطلع النسخة بخانة توقيع فارغة لتوقيعها باليد.`, 'The main party has not signed. The PDF will have an empty box to sign by hand.'), L('تابع', 'Continue'))) return;
+    try{ const cv = await sanadCanvas(s); deliverPDF(pagesToPDF([cv]), snName(s) + '.pdf'); }catch(e){ console.error(e); toast(L('تعذّر تجهيز الملف', 'Could not create the file')); }
+  },
+  snImg: async a => {
+    const s = S.sanad[a.dataset.id]; if (!s) return;
+    try{ const cv = await sanadCanvas(s); const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9)); const name = snName(s) + '.jpg';
+      const file = new File([blob], name, {type:'image/jpeg'});
+      if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})) navigator.share({files:[file], title:name}).catch(e => { if (e && e.name !== 'AbortError') downloadBlob(blob, name); });
+      else downloadBlob(blob, name);
+    }catch(e){ console.error(e); toast(L('تعذّر تجهيز الصورة', 'Could not create the image')); }
+  },
+  snDone: a => { const s = S.sanad[a.dataset.id]; if (!s) return; const d = s.status === 'done';
+    save('sanad', Object.assign({}, s, {status: d ? 'open' : 'done', doneAt: d ? null : today()})); try{ SND.play(d ? 'tick' : 'add'); }catch(e){}
+    toast(d ? L('أُلغيت الحالة', 'Status cleared') : L('سُجّلت الحالة', 'Status saved')); render(); },
+  snDel: async a => { const s = S.sanad[a.dataset.id]; if (!s) return;
+    if (!await confirmBox(L('حذف السند؟', 'Delete voucher?'), L('يُحذف السند من دفترك.', 'The voucher will be removed.'), L('حذف', 'Delete'), true)) return;
+    save('sanad', Object.assign({}, s, {deleted:true, deletedAt:Date.now()})); toast(L('حُذف السند', 'Voucher deleted')); go('#/sanad'); }
+};
+const SFORMS = { sanad: f => submitSanad(f) };
+
+Object.assign(ACT, WACT, AIACT, SACT); Object.assign(FORMS, WFORMS, AIFORMS, SFORMS);
 
 function purgeOldTrash(){
   const lim = Date.now() - TRASH_DAYS * 864e5;
   Object.values(S.debts).forEach(d => { if (d.deleted && d.deletedAt && d.deletedAt < lim){ purgeRc(d.id); remove('debts', d.id); } });
-  ['inst', 'jam'].forEach(c => S.loaded[c] && Object.values(S[c]).forEach(x => { if (x.deleted && x.deletedAt && x.deletedAt < lim) remove(c, x.id); }));
+  ['inst', 'jam', 'sanad'].forEach(c => S.loaded[c] && Object.values(S[c]).forEach(x => { if (x.deleted && x.deletedAt && x.deletedAt < lim) remove(c, x.id); }));
 }
 function onUser(u){
   if (unsubData){ unsubData(); unsubData = null; }
-  S.people = {}; S.debts = {}; S.inst = {}; S.jam = {}; S.bud = {}; S.loaded = {people:false, debts:false, inst:false, jam:false, bud:false};
+  S.people = {}; S.debts = {}; S.inst = {}; S.jam = {}; S.bud = {}; S.sanad = {}; S.loaded = {people:false, debts:false, inst:false, jam:false, bud:false, sanad:false};
   closeSheet();
   if (u && !u.name && pendingName) u.name = pendingName;
   S.user = u;
@@ -5216,7 +5617,7 @@ function onUser(u){
     S[col] = m; S.loaded[col] = true;
     if (!purged && S.loaded.debts && S.loaded.inst && S.loaded.jam){ purged = true; purgeOldTrash(); }
     const onForm = ['add','edit'].includes(route().name);
-    const onW = !!$('#view form[data-form=inst], #view form[data-form=jam], #view form[data-form=bud]');
+    const onW = !!$('#view form[data-form=inst], #view form[data-form=jam], #view form[data-form=bud], #view form[data-form=sanad]');
     try{ INSTALL.maybe(); }catch(e){}
     const onAI = route().name === 'ai' && (AI.busy || AI.rec || !!$('#view .ai-card[data-ai]') || document.activeElement === $('#ai-q') || document.activeElement === $('#ai-dt'));
     if (!sheetOpen && !(onForm && formShown) && !onW && !onAI) renderSoon();

@@ -1,5 +1,5 @@
 // Service worker لموقع دلي: يجعل الموقع يفتح بسرعة وبدون إنترنت
-const CACHE = 'daly-v3';
+const CACHE = 'daly-v4';
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const LIBS = [FB + 'firebase-app.js', FB + 'firebase-auth.js', FB + 'firebase-firestore.js'];
