@@ -642,6 +642,41 @@ html[dir="ltr"] .pw .input{padding-left:14px;padding-right:52px}
 .btn.danger-soft{background:var(--out-soft);color:var(--out);border:0}
 .empty .em .i{width:38px;height:38px}
 
+/* ---------- محفظتي ---------- */
+.t-wl{background:#E3F4EF;color:#1F7A64}[data-theme="dark"] .t-wl{background:#11302A;color:#8FD8C4}
+.wl-hero .wh-v{font-size:42px}
+.wl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.wl-sum>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;min-width:0;animation:wIn .45s cubic-bezier(.2,.8,.2,1) both}
+.wl-sum>div:nth-child(2){animation-delay:.05s}.wl-sum>div:nth-child(3){animation-delay:.1s}
+.wl-sum span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.wl-sum b{display:block;font-size:19px;margin-top:2px;white-space:nowrap}
+.wl-row .mid{display:flex;flex-direction:column}
+.wl-sum b small{font-size:.65em;color:var(--muted)}
+.wl-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wl-acts .btn{min-height:58px;font-size:18px}
+.wl-sign{font-size:24px;line-height:1;margin-inline-end:4px}
+.wl-groups{padding:4px 14px}
+.wl-g{padding:12px 0;border-bottom:1px solid var(--line);animation:wIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 45ms)}
+.wl-g:last-child{border-bottom:0}
+.wl-gh{display:flex;align-items:baseline;gap:8px}
+.wl-gh b{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wl-gh span{font-size:12.5px}
+.wl-gh strong{margin-inline-start:auto;font-size:16px;white-space:nowrap}
+.wl-gh strong small{font-size:.7em;color:var(--muted)}
+.wl-gb{display:flex;align-items:center;gap:10px}
+.wl-gb .wbar{flex:1;margin:8px 0 2px}
+.wl-gb span{font-size:12.5px;font-weight:700;color:var(--muted);min-width:34px;text-align:end}
+.wl-row{cursor:pointer;font:inherit;text-align:start}
+.wl-row b{white-space:nowrap;font-size:15.5px}
+.wl-row b small{font-size:.7em}
+.wl-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
+.wl-ic.in{background:var(--in-soft);color:var(--in)}.wl-ic.out{background:var(--out-soft);color:var(--out)}
+.wl-sug{margin:-6px 0 14px}
+.wl-foot{display:grid;gap:10px;margin-top:20px}
+.wl-foot .btn{min-height:52px}
+.wl-empty .btn{margin-top:6px;min-height:54px;font-size:17px}
+@media (max-width:370px){.wl-sum b{font-size:15px}.wl-hero .wh-v{font-size:34px}}
+
 /* ---------- العوالم: التقسيط · الجمعيات · الميزانية · درع الليرة ---------- */
 .tin{color:var(--in)!important}.tout{color:var(--out)!important}
 .pill.warn{background:var(--brass-soft);color:var(--brass-ink)}
@@ -1297,7 +1332,7 @@ const I18N = (() => {
   let prot = [], protV = -1, extra = [];
   function protectedList(){
     const wv = c => { let m = 0; Object.values((S && S[c]) || {}).forEach(x => { if ((x.updatedAt || 0) > m) m = x.updatedAt; }); return Object.keys((S && S[c]) || {}).length + '.' + m; };
-    const v = (S && S.people ? Object.keys(S.people).length + ':' + Object.keys(S.debts).length : 0) + ':' + (S && S.user ? S.user.name : '') + ':' + extra.length + ':' + wv('inst') + wv('jam') + wv('bud') + wv('people');
+    const v = (S && S.people ? Object.keys(S.people).length + ':' + Object.keys(S.debts).length : 0) + ':' + (S && S.user ? S.user.name : '') + ':' + extra.length + ':' + wv('inst') + wv('jam') + wv('bud') + wv('wal') + wv('people');
     if (v === protV) return prot;
     const set = new Set(extra);
     try{
@@ -1307,6 +1342,7 @@ const I18N = (() => {
       Object.values(S.inst || {}).forEach(x => [x.name, x.item, x.note].forEach(t => t && set.add(t)));
       Object.values(S.jam || {}).forEach(j => { if (j.name) set.add(j.name); (j.members || []).forEach(m => m.name && set.add(m.name)); });
       Object.values(S.bud || {}).forEach(b => { (b.envs || []).forEach(e => e.name && set.add(e.name)); (b.spends || []).forEach(x => x.n && set.add(x.n)); });
+      Object.values(S.wal || {}).forEach(w => ((w && w.moves) || []).forEach(x => x.n && set.add(x.n)));
     }catch(e){}
     prot = [...set].filter(x => x && x.length > 1 && AR.test(x)).sort((a, b) => b.length - a.length); protV = v;
     return prot;
@@ -1450,7 +1486,7 @@ function toast(msg){
    STATE
    ===================================================== */
 const S = {
-  user:null, people:{}, debts:{}, inst:{}, jam:{}, bud:{}, sanad:{}, loaded:{people:false, debts:false, inst:false, jam:false, bud:false, sanad:false},
+  user:null, people:{}, debts:{}, inst:{}, jam:{}, bud:{}, sanad:{}, wal:{}, loaded:{people:false, debts:false, inst:false, jam:false, bud:false, sanad:false, wal:false},
   global:null, api:ls.get('daly_api_rates', null), spt:ls.get('daly_spt', null),
   prefs: Object.assign({theme:'auto', totalCur:'USD', sypOwn:null, sort:'recent'}, ls.get('daly_prefs', {})),
   ui:{filter:'all', q:''}
@@ -1621,7 +1657,7 @@ function LocalBackend(){
     async setName(name){ const me = current(); const us = users(); us[me.email].name = name; ls.set('daly_demo_users', us); S.user.name = name; },
     watch(u, cb){
       dataCb = cb; const d = ls.get(key(u), {people:{}, debts:{}});
-      setTimeout(() => { ['people', 'debts', 'inst', 'jam', 'bud', 'sanad'].forEach(c => cb(c, Object.values(d[c] || {}))); }, 0);
+      setTimeout(() => { ['people', 'debts', 'inst', 'jam', 'bud', 'sanad', 'wal'].forEach(c => cb(c, Object.values(d[c] || {}))); }, 0);
       return () => { dataCb = null; };
     },
     async put(u, col, obj){ const d = ls.get(key(u), {people:{}, debts:{}}); d[col] = d[col] || {}; d[col][obj.id] = obj; ls.set(key(u), d); dataCb && dataCb(col, Object.values(d[col])); },
@@ -1671,7 +1707,7 @@ async function FirebaseBackend(){
       await authM.reauthenticateWithCredential(u, authM.EmailAuthProvider.credential(u.email, pass));
       const id = u.uid;
       for (const p of Object.values(S.people || {})) if (p.share){ try{ await fs.deleteDoc(fs.doc(db, 'shares', p.share)); }catch(e){ console.warn(e); } }
-      for (const col of ['people', 'debts', 'receipts', 'inst', 'jam', 'bud', 'sanad']){
+      for (const col of ['people', 'debts', 'receipts', 'inst', 'jam', 'bud', 'sanad', 'wal']){
         const q = await fs.getDocs(fs.collection(db, 'users', id, col));
         let batch = fs.writeBatch(db), n = 0;
         for (const d of q.docs){ batch.delete(d.ref); if (++n % 400 === 0){ await batch.commit(); batch = fs.writeBatch(db); } }
@@ -1690,7 +1726,7 @@ async function FirebaseBackend(){
     },
     async setName(name){ await authM.updateProfile(auth.currentUser, {displayName:name}); S.user.name = name; fs.setDoc(fs.doc(db, 'users', S.user.uid), {name}, {merge:true}).catch(()=>{}); },
     watch(u, cb){
-      const subs = ['people','debts','inst','jam','bud','sanad'].map(col => fs.onSnapshot(fs.collection(db, 'users', u, col),
+      const subs = ['people','debts','inst','jam','bud','sanad','wal'].map(col => fs.onSnapshot(fs.collection(db, 'users', u, col),
         snap => cb(col, snap.docs.map(d => d.data())),
         e => { console.error(e); toast('تعذّر تحميل البيانات: تحقّق من قواعد Firestore'); cb(col, []); }));
       return () => subs.forEach(f => f());
@@ -2218,10 +2254,10 @@ function setTab(name){ $$('#tabbar a').forEach(a => { if (a.dataset.tab === name
 function render(){
   if (!S.user || shareOpen) return;
   const r = route();
-  const views = {home:vHome, people:vPeople, person:vPerson, debt:vDebt, add:vAdd, edit:vAdd, convert:vConvert, settings:vSettings, trash:vTrash, admin:vAdmin, report:vReport, tools:vTools, alerts:vAlerts, inst:vInst, instv:vInstV, instf:vInstF, instt:vInstT, jam:vJam, jamv:vJamV, jamf:vJamF, jamt:vJamT, bud:vBud, budf:vBudF, shield:vShield, ai:vAI, sanad:vSanad, sanadf:vSanadF, sanadv:vSanadV};
+  const views = {home:vHome, people:vPeople, person:vPerson, debt:vDebt, add:vAdd, edit:vAdd, convert:vConvert, settings:vSettings, trash:vTrash, admin:vAdmin, report:vReport, tools:vTools, alerts:vAlerts, inst:vInst, instv:vInstV, instf:vInstF, instt:vInstT, jam:vJam, jamv:vJamV, jamf:vJamF, jamt:vJamT, bud:vBud, budf:vBudF, shield:vShield, ai:vAI, sanad:vSanad, sanadf:vSanadF, sanadv:vSanadV, wal:vWal};
   const fn = views[r.name] || vHome;
   formShown = (r.name === 'add' || r.name === 'edit') && (r.name === 'add' || dataReady());
-  const tabs = {home:'home', people:'people', person:'people', debt:'people', add:'add', edit:'add', convert:'tools', tools:'tools', inst:'tools', instv:'tools', instf:'tools', instt:'tools', jam:'tools', jamv:'tools', jamf:'tools', jamt:'tools', bud:'tools', budf:'tools', shield:'tools', ai:'tools', alerts:'home', settings:'settings', trash:'settings', admin:'settings', report:'home', sanad:'tools', sanadf:'tools', sanadv:'tools'};
+  const tabs = {home:'home', people:'people', person:'people', debt:'people', add:'add', edit:'add', convert:'tools', tools:'tools', inst:'tools', instv:'tools', instf:'tools', instt:'tools', jam:'tools', jamv:'tools', jamf:'tools', jamt:'tools', bud:'tools', budf:'tools', shield:'tools', ai:'tools', alerts:'home', settings:'settings', trash:'settings', admin:'settings', report:'home', sanad:'tools', sanadf:'tools', sanadv:'tools', wal:'tools'};
   setTab(tabs[r.name] || 'home');
   const v = $('#view');
   const keepScroll = render._last === location.hash;
@@ -2662,6 +2698,8 @@ function vTools(){
     ik = !l.length ? L('ابدأ أول تقسيط', 'Start your first plan') : late ? L(`${late} متأخر`, `${late} late`) : due ? L(`${due} أقساط هذا الشهر`, `${due} due this month`) : L(`${l.length} خطط`, `${l.length} plans`); ikc = late ? 'warn' : ''; }
   if (S.loaded.jam){ const l = wList('jam'), mine = l.find(j => JAM.state(j) === 'run' && (JAM.receiver(j, JAM.idx(j)) || {}).me);
     jk = mine ? L('دورك هذا الشهر 🎉', 'Your turn this month 🎉') : l.length ? L(`${l.length} جمعيات`, `${l.length} circles`) : L('أضف جمعيتك', 'Add your circle'); }
+  let wk = L('سجّل أول مبلغ', 'Add your first amount');
+  if (S.loaded.wal){ const w = WAL.get(); if (w && (w.moves || []).length){ const x = WAL.totals(w); wk = x.left < 0 ? L(`تجاوزت بـ ${fmt(-x.left, w.cur)}`, `${fmt(-x.left, w.cur)} over`) : L(`باقي ${fmt(x.left, w.cur)}`, `${fmt(x.left, w.cur)} left`); } }
   if (S.loaded.bud){ const b = S.bud[ym]; if (b){ const x = BUD.totals(b); bk = L(`باقٍ ${fmt(Math.max(0, x.left), b.cur)}`, `${fmt(Math.max(0, x.left), b.cur)} left`); } else bk = L('خطّط لهذا الشهر', 'Plan this month'); }
   { const ago = HIST.ago(30), v = marketRate(); sk = ago && Math.abs((v - ago) / ago * 100) >= .05 ? L(`${(v - ago) / ago * 100 > 0 ? '▲' : '▼'} ${Math.abs((v - ago) / ago * 100).toFixed(1)}% هذا الشهر`, `${(v - ago) / ago * 100 > 0 ? '▲' : '▼'} ${Math.abs((v - ago) / ago * 100).toFixed(1)}% this month`) : L(`${SHD.sypDebts().length} ديون بالليرة`, `${SHD.sypDebts().length} SYP debts`); }
   return `<div class="tools">
@@ -2669,6 +2707,7 @@ function vTools(){
     ${card('#/inst', 'cal', 't-in', L('التقسيط', 'Instalments'), L('عملاؤك وأقساطهم بمواعيدها', 'Customers and their instalments on time'), ik, false, ikc)}
     ${card('#/jam', 'cycle', 't-jm', L('الجمعيات', 'Savings circles'), L('الأدوار والدفعات وتذكير المتأخرين', 'Turns, payments and reminders'), jk)}
     ${card('#/bud', 'wallet', 't-bd', L('الميزانية', 'Budget'), L('كم تحتاج في الشهر، وأين تذهب مصاريفك', 'What you need each month and where it goes'), bk)}
+    ${card('#/wal', 'money', 't-wl', L('محفظتي', 'My wallet'), L('كم إجاك، على شو صرفت، وكم باقي معك', 'What came in, what you spent and what is left'), wk)}
     ${card('#/sanad', 'file', 't-sn', L('السندات', 'Vouchers'), L('سند قبض أو دين أو أمانة، موقّع وجاهز للطباعة', 'Receipt, debt or trust voucher, signed and print-ready'), S.loaded.sanad && wList('sanad').length ? L(`${wList('sanad').length} سندات`, `${wList('sanad').length} vouchers`) : L('اكتب أول سند', 'Write your first one'))}
     ${card('#/shield', 'shield', 't-sh', L('درع الليرة', 'Lira shield'), L('القيمة الحقيقية لديونك أمام سعر الصرف', 'The real value of your debts against the rate'), sk)}
     ${card('#/ai', 'spark', 't-ai', L('المساعد الذكي', 'Smart assistant'), L('صوّر دفترك الورقي، أو سجّل بصوتك', 'Snap your paper notebook, or record by voice'), L('صوّر · احكِ · اسأل ✨', 'Snap · speak · ask ✨'))}
@@ -3336,6 +3375,7 @@ const ACT = {
       <a class="popt" href="#/instf/new" data-act="plusGo" data-to="#/instf/new"><span class="pi t-in">${icon('cal')}</span><span class="pm"><b>${L('تقسيط', 'Instalments')}</b><span>${L('مبلغ مقسوم على أشهر', 'An amount split over months')}</span></span>${icon('chev')}</a>
       <a class="popt" href="#/jamf/new" data-act="plusGo" data-to="#/jamf/new"><span class="pi t-jm">${icon('cycle')}</span><span class="pm"><b>${L('جمعية', 'Savings circle')}</b><span>${L('أعضاء ومبلغ شهري وأدوار', 'Members, monthly share and turns')}</span></span>${icon('chev')}</a>
       <button class="popt" data-act="quickSpend"><span class="pi t-bd">${icon('wallet')}</span><span class="pm"><b>${L('مصروف', 'Expense')}</b><span>${L('سجّله في ظرفه بالميزانية', 'Log it in its budget envelope')}</span></span>${icon('chev')}</button>
+      <button class="popt" data-act="walPlus"><span class="pi t-wl">${icon('money')}</span><span class="pm"><b>${L('محفظتي', 'My wallet')}</b><span>${L('صرفت شي؟ سجّله وشوف كم باقي', 'Spent something? Log it and see what is left')}</span></span>${icon('chev')}</button>
       <a class="popt" href="#/ai" data-act="plusGo" data-to="#/ai"><span class="pi t-ai">${icon('spark')}</span><span class="pm"><b>${L('المساعد ✨', 'Assistant ✨')}</b><span>${L('صوّر دفترك أو سجّل بصوتك', 'Snap your notebook or speak')}</span></span>${icon('chev')}</a>
     </div>`),
   plusGo: el => closeSheet(() => { location.hash = el.dataset.to; }),
@@ -4561,6 +4601,303 @@ function budEnvSheet(ym, envId){
 }
 
 /* =====================================================
+   👛 محفظتي: كم إجاك، على شو صرفت، وكم باقي
+   محفظة وحدة لكل مستخدم: users/{uid}/wal/main
+   ===================================================== */
+const WAL = {
+  get: () => { const w = S.wal && S.wal.main; return w && !w.deleted ? w : null; },
+  moves: w => ((w && w.moves) || []).slice(),
+  key: s => String(s || '').trim().replace(/\s+/g, ' ').replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase(),
+  noName: () => L('بدون وصف', 'No description'),
+  totals(w){
+    let base = 0, spent = 0;
+    WAL.moves(w).forEach(m => { if (m.t === 'in') base += +m.a || 0; else spent += +m.a || 0; });
+    return {base, spent, left:base - spent, pct:base > 0 ? spent / base * 100 : (spent > 0 ? 100 : 0)};
+  },
+  groups(w){
+    const g = {};
+    WAL.moves(w).filter(m => m.t === 'out').sort((a, b) => (a.d || '').localeCompare(b.d || '')).forEach(m => {
+      const k = WAL.key(m.n) || '·'; const x = g[k] = g[k] || {name:(m.n || '').trim() || WAL.noName(), a:0, n:0};
+      x.a += +m.a || 0; x.n++; if ((m.n || '').trim()) x.name = m.n.trim();
+    });
+    return Object.values(g).sort((a, b) => b.a - a.a);
+  },
+  span(w){
+    const ms = WAL.moves(w); if (!ms.length) return null;
+    let s = ms[0].d, e = ms[0].e || ms[0].d;
+    ms.forEach(m => { if (m.d < s) s = m.d; const x = m.e || m.d; if (x > e) e = x; });
+    const end = e > today() ? e : today();
+    return {from:s, to:end, days:Math.max(1, dDiff(end, s) + 1)};
+  },
+  rangeDays: m => m.e && m.e > m.d ? dDiff(m.e, m.d) + 1 : 1,
+  when(m, long){
+    const f = shortDate;
+    if (long && !(m.e && m.e > m.d)) return dateAr(m.d, {day:'numeric', month:'short', year:'numeric'});
+    if (m.e && m.e > m.d) return L(`من ${f(m.d)} إلى ${f(m.e)} · ${daysTxt(WAL.rangeDays(m))}`, `${f(m.d)} – ${f(m.e)} · ${daysTxt(WAL.rangeDays(m))}`);
+    return m.d === today() ? L('اليوم', 'Today') : f(m.d);
+  },
+  times: n => L(n === 1 ? 'مرة' : n === 2 ? 'مرتين' : n <= 10 ? `${n} مرات` : `${n} مرة`, n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`),
+  recent(w){
+    const seen = new Set(), out = [];
+    WAL.moves(w).filter(m => m.t === 'out' && (m.n || '').trim()).sort((a, b) => (b.at || 0) - (a.at || 0)).forEach(m => { const k = WAL.key(m.n); if (!seen.has(k) && out.length < 8){ seen.add(k); out.push(m.n.trim()); } });
+    return out;
+  },
+  sorted: w => WAL.moves(w).sort((a, b) => (b.d || '').localeCompare(a.d || '') || (b.at || 0) - (a.at || 0))
+};
+
+function vWal(){
+  topbar(L('محفظتي', 'My wallet'), '#/tools');
+  if (!wReady('wal')) return loading();
+  const w = WAL.get(), ms = WAL.moves(w);
+  if (!ms.length) return `<div class="empty wl-empty"><div class="em">${icon('money')}</div><h3>${L('ابدأ بالمبلغ اللي إجاك', 'Start with the money you received')}</h3>
+      <p>${L('اكتب كم إجاك، وبعدها سجّل كل شي بتصرفه: اليوم، أو خلال كم يوم. ودلي بيحسبلك كم باقي معك وعلى شو راحت فلوسك.', 'Enter what you received, then log everything you spend, today or over a few days. Daly shows what is left and where your money went.')}</p>
+      <button class="btn brass" data-act="walSheet" data-t="in">${icon('plus')} ${L('إجاني مبلغ', 'I received money')}</button>
+      ${w && w.prev ? `<div style="margin-top:12px"><button class="linkbtn" data-act="walUndo">${L('استرجاع المحفظة السابقة', 'Restore the previous wallet')}</button></div>` : ''}</div>`;
+  const cur = w.cur, t = WAL.totals(w), gs = WAL.groups(w), sp = WAL.span(w), over = t.left < 0;
+  const avg = sp && t.spent > 0 ? t.spent / sp.days : 0, lasts = avg > 0 && t.left > 0 ? Math.floor(t.left / avg) : null;
+  const cls = t.pct >= 100 ? 'bad' : t.pct >= 85 ? 'warn' : 'ok';
+  const rows = WAL.sorted(w);
+  return `<div class="whero wl-hero">
+      <div class="wh-l">${over ? L('صرفت أكثر من الأساس بـ', 'You overspent by') : L('المتبقي معك', 'Left with you')}</div>
+      <div class="wh-v ${over ? 'tout' : ''}">${fmtH(Math.abs(t.left), cur)}</div>
+      ${bar(t.pct, cls)}
+      <div class="wh-s">${L(`صرفت ${Math.round(t.pct)}% من الأساس`, `You spent ${Math.round(t.pct)}% of the base`)}</div>
+    </div>
+    <div class="wl-sum">
+      <div><span>${L('الأساس', 'Base')} · ${CUR[cur].sym}</span><b class="tin"><bdi>${nfmt(t.base, cur)}</bdi></b></div>
+      <div><span>${L('المصروف', 'Spent')} · ${CUR[cur].sym}</span><b class="tout"><bdi>${nfmt(t.spent, cur)}</bdi></b></div>
+      <div><span>${L('المتبقي', 'Left')} · ${CUR[cur].sym}</span><b class="${over ? 'tout' : ''}"><bdi>${over ? '−' : ''}${nfmt(Math.abs(t.left), cur)}</bdi></b></div>
+    </div>
+    ${avg > 0 ? `<div class="wtip">${icon('clock')}<span>${L(`متوسط صرفك ${fmt(avg, cur)} باليوم`, `You spend about ${fmt(avg, cur)} a day`)}${lasts !== null ? (lasts < 1 ? L('، والباقي ما بيكفيك يوم كامل.', '; what is left will not last a full day.') : L(`، والباقي بيكفيك تقريباً ${daysTxt(lasts)}.`, `; what is left lasts about ${daysTxt(lasts)}.`)) : '.'}</span></div>` : ''}
+    <div class="wl-acts">
+      <button class="btn brass" data-act="walSheet" data-t="out"><b class="wl-sign">−</b> ${L('صرفت', 'I spent')}</button>
+      <button class="btn soft" data-act="walSheet" data-t="in"><b class="wl-sign">+</b> ${L('إجاني', 'I received')}</button>
+    </div>
+    ${gs.length ? `<section class="sec"><div class="sec-h"><h2>${L('على شو صرفت', 'Where it went')}</h2><small class="muted">${L(`${gs.length} بنود`, `${gs.length} items`)}</small></div>
+      <div class="panel wl-groups">${gs.map((g, i) => { const p = t.spent ? g.a / t.spent * 100 : 0;
+        return `<div class="wl-g" style="--d:${i}"><div class="wl-gh"><b>${esc(g.name)}</b><span class="muted">${WAL.times(g.n)}</span><strong>${fmtH(g.a, cur)}</strong></div>
+          <div class="wl-gb">${bar(p, '')}<span>${Math.round(p)}%</span></div></div>`; }).join('')}</div></section>` : ''}
+    <section class="sec"><div class="sec-h"><h2>${L('السجل', 'History')}</h2><small class="muted">${L(`${rows.length} حركة`, `${rows.length} entries`)}</small></div>
+      <div class="panel list">${rows.map(m => `<button class="row wl-row" data-act="walSheet" data-id="${esc(m.id)}">
+          <span class="wl-ic ${m.t}">${m.t === 'in' ? '+' : '−'}</span>
+          <span class="mid"><span class="t">${esc((m.n || '').trim() || (m.t === 'in' ? L('مبلغ إجاني', 'Money received') : WAL.noName()))}</span><span class="s">${WAL.when(m)}</span></span>
+          <b class="${m.t === 'in' ? 'tin' : 'tout'}">${m.t === 'in' ? '+' : '−'}${fmtH(m.a, cur)}</b></button>`).join('')}</div></section>
+    <div class="wl-foot">
+      <button class="btn block" data-act="walPDF">${icon('pdf')} ${L('تقرير PDF مرتب', 'Tidy PDF report')}</button>
+      <button class="btn ghost block" data-act="walOpts">${icon('edit')} ${L('خيارات المحفظة', 'Wallet options')}</button>
+    </div>`;
+}
+
+function walSheet(t, id){
+  const w = WAL.get(), m = id && w ? (w.moves || []).find(x => x.id === id) : null;
+  if (id && !m) return;
+  const st = {t:m ? m.t : (t === 'in' ? 'in' : 'out'), cur:w ? w.cur : 'SYP', dm:m && m.e && m.e > m.d ? 'range' : 'day'};
+  const sug = WAL.recent(w);
+  const tSeg = segHTML('t', [['out', L('صرفت', 'I spent')], ['in', L('إجاني', 'I received')]], st.t).replace('class="seg"', 'class="seg dir"');
+  const dSeg = segHTML('dm', [['day', L('بيوم واحد', 'On one day')], ['range', L('خلال فترة', 'Over a period')]], st.dm);
+  openSheet(`<h3 id="wl-h"></h3><p class="sub" id="wl-sub"></p>
+    <form data-form="wal" data-id="${m ? esc(m.id) : ''}" novalidate autocomplete="off">
+      <div class="field">${tSeg}</div>
+      <label class="field"><span>${L('المبلغ', 'Amount')}${w ? ` (${CUR[w.cur].name})` : ''}</span><input class="input big" id="wl-a" inputmode="decimal" placeholder="0" value="${m ? esc(String(m.a)) : ''}"></label>
+      ${w ? '' : `<div class="field"><span>${L('العملة', 'Currency')}</span>${curSeg(st.cur)}</div>`}
+      <label class="field"><span id="wl-nl"></span><input class="input" id="wl-n" maxlength="60" value="${m ? esc(m.n || '') : ''}"></label>
+      ${sug.length ? `<div class="echips wl-sug" id="wl-sug">${sug.map(s => `<button type="button" data-wn="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+      <div class="field" id="wl-dmf">${dSeg}</div>
+      <div id="wl-day"><label class="field"><span>${L('التاريخ', 'Date')}</span><input class="input" id="wl-d" type="date" value="${m ? esc(m.d) : today()}"></label></div>
+      <div id="wl-range" class="grid2"><label class="field"><span>${L('من', 'From')}</span><input class="input" id="wl-f" type="date" value="${m ? esc(m.d) : ''}"></label>
+        <label class="field"><span>${L('إلى', 'To')}</span><input class="input" id="wl-e" type="date" value="${m && m.e ? esc(m.e) : today()}"></label></div>
+      <p class="hint" id="wl-hint"></p>
+      <div class="err" id="wl-err" role="alert"></div>
+      <div class="btns"><button type="button" class="btn ghost" data-act="closeSheet">${L('إلغاء', 'Cancel')}</button><button class="btn" id="wl-go" type="submit">${L('حفظ', 'Save')}</button></div>
+      ${m ? `<button type="button" class="btn danger-soft block" data-act="walDel" data-id="${esc(m.id)}" style="margin-top:10px">${icon('trash')} ${L('حذف هذه الحركة', 'Delete this entry')}</button>` : ''}
+    </form>`, el => {
+      const f = el.querySelector('form'); f.__st = st;
+      const upd = () => {
+        const out = st.t === 'out', rng = out && st.dm === 'range';
+        $('#wl-h').textContent = m ? L('تعديل الحركة', 'Edit entry') : out ? L('صرفت', 'I spent') : L('إجاني مبلغ', 'I received money');
+        $('#wl-sub').textContent = out ? L('اكتب كم صرفت وعلى شو', 'How much, and on what') : L('بينضاف على الأساس', 'It is added to your base');
+        $('#wl-nl').textContent = out ? L('على شو صرفت؟', 'What did you spend it on?') : L('من وين؟ (اختياري)', 'From where? (optional)');
+        $('#wl-n').placeholder = out ? L('مثلاً: بطارية، غاز، نت', 'e.g. battery, gas, internet') : L('مثلاً: مصروف الشهر', 'e.g. monthly allowance');
+        const sg = $('#wl-sug'); if (sg) sg.hidden = !out;
+        $('#wl-dmf').hidden = !out; $('#wl-day').hidden = rng; $('#wl-range').hidden = !rng;
+        $('#wl-go').className = 'btn ' + (out ? 'danger' : 'in');
+        const h = $('#wl-hint'); h.textContent = '';
+        if (rng){ const a = toNum($('#wl-a').value), fr = $('#wl-f').value, to = $('#wl-e').value;
+          if (fr && to && to >= fr){ const n = dDiff(to, fr) + 1; h.textContent = daysTxt(n) + (a > 0 ? L(` · يعني تقريباً ${fmt(a / n, st.cur)} باليوم`, ` · about ${fmt(a / n, st.cur)} a day`) : ''); } }
+      };
+      { const fr = $('#wl-f'); if (fr && !fr.value){ const d = new Date(Date.parse(today() + 'T12:00:00') - 9 * 864e5); fr.value = d.toISOString().slice(0, 10); } }
+      bindSegs(el, st, upd);
+      el.addEventListener('click', e => { const b = e.target.closest('[data-wn]'); if (b){ $('#wl-n').value = b.dataset.wn; $('#wl-n').focus(); } });
+      el.addEventListener('input', upd);
+      upd();
+    });
+}
+
+async function buildWalPDF(w){
+  try{ if (document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const cur = w.cur, t = WAL.totals(w), gs = WAL.groups(w), sp = WAL.span(w);
+  const W = 1240, H = 1754, M = 90, R = W - M;
+  const FONT = "'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif", LOGO = "'Aref Ruqaa', 'Amiri', serif";
+  const EN = I18N.lang === 'en', LD = {day:'numeric', month:'short', year:'numeric'};
+  const pages = []; let c, y;
+  const txt = (s, x, yy, size, color = '#111', weight = 400, align = 'right', font = FONT, dir = 'rtl') => {
+    if (EN){ x = W - x; align = align === 'right' ? 'left' : align === 'left' ? 'right' : align; dir = 'ltr'; }
+    c.font = `${weight} ${size}px ${font}`; c.fillStyle = color; c.textAlign = align; c.direction = dir; c.fillText(String(s), x, yy);
+  };
+  const box = (x, yy, w2, h, r, fill, stroke) => { const rx = EN ? W - x - w2 : x; c.beginPath(); c.roundRect ? c.roundRect(rx, yy, w2, h, r) : c.rect(rx, yy, w2, h); if (fill){ c.fillStyle = fill; c.fill(); } if (stroke){ c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); } };
+  const pbar = (xRight, yy, w2, h, p, color) => { box(xRight - w2, yy, w2, h, h / 2, '#EEF1EF'); const fw = Math.max(h, w2 * Math.max(0, Math.min(100, p)) / 100); if (p > 0) box(xRight - fw, yy, fw, h, h / 2, color); };
+  const fit = (s, size, weight, maxW) => { s = String(s || ''); c.font = `${weight} ${size}px ${FONT}`; if (c.measureText(s).width <= maxW) return s; while (s.length > 1 && c.measureText(s + '…').width > maxW) s = s.slice(0, -1); return s + '…'; };
+  const line = (x1, y1, x2, y2, color, lw) => { c.strokeStyle = color; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  const newPage = () => {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'alphabetic'; pages.push(cv); y = M;
+    if (pages.length > 1){ txt(L('دلي Daly · تقرير المحفظة · تابع', 'Daly · Wallet report · continued'), R, y + 20, 22, '#888'); y += 60; }
+  };
+  const ensure = h => { if (y + h > H - M) newPage(); };
+  const heading = (s, sub) => { y += 56; ensure(190); txt(s, R, y, 34, '#0F3D2E', 700); if (sub) txt(sub, M, y, 22, '#777', 400, 'left'); y += 26; };
+  const table = (cols, rows, opts = {}) => {
+    const rowH = 60, total = cols.reduce((a, x) => a + x.w, 0), sc = (R - M) / total;
+    const head = () => { ensure(rowH * 2); c.fillStyle = '#EEF3EF'; c.fillRect(M, y, R - M, rowH);
+      let x = R; cols.forEach(col => { const cw = col.w * sc; txt(col.h, col.end ? x - cw + 14 : x - 14, y + 39, 23, '#0F3D2E', 700, col.end ? 'left' : 'right'); x -= cw; });
+      line(M, y + rowH, R, y + rowH, '#cfd6d1', 2); y += rowH; };
+    head();
+    rows.forEach((r, i) => {
+      if (y + rowH > H - M){ newPage(); head(); }
+      const strong = r._total;
+      if (strong){ c.fillStyle = '#F6F1E4'; c.fillRect(M, y, R - M, rowH); } else if (i % 2){ c.fillStyle = '#FAFBFA'; c.fillRect(M, y, R - M, rowH); }
+      let x = R;
+      cols.forEach((col, k) => { const cw = col.w * sc;
+        if (col.draw && !strong) col.draw(r, x, cw, y, rowH);
+        else { const wt = strong || col.bold ? 700 : 400, v = fit(r[k], 24, wt, cw - 28); txt(v, col.end ? x - cw + 14 : x - 14, y + 39, 24, col.color ? col.color(r) : '#111', wt, col.end ? 'left' : 'right'); }
+        x -= cw; });
+      line(M, y + rowH, R, y + rowH, '#e3e8e4', 1); y += rowH;
+    });
+  };
+
+  newPage();
+  // الترويسة
+  txt('دلي', R, y + 70, 84, '#0F3D2E', 700, 'right', LOGO);
+  c.font = `700 84px ${LOGO}`; const lw = c.measureText('دلي').width;
+  txt('Daly', R - lw - 20, y + 66, 46, '#C39A44', 700, 'right', LOGO, 'ltr');
+  txt(L('محفظتي · تقرير المصروف', 'My wallet · Spending report'), R, y + 112, 24, '#666');
+  txt(L(`تاريخ التقرير: ${dateAr(today())}`, `Report date: ${dateAr(today())}`), M, y + 34, 24, '#444', 400, 'left');
+  if (S.user.name) txt(S.user.name, M, y + 70, 24, '#444', 400, 'left');
+  txt(S.user.email || '', M, y + 104, 22, '#666', 400, 'left', FONT, 'ltr');
+  y += 140; line(M, y, R, y, '#0F3D2E', 6); y += 74;
+  txt(L('تقرير المحفظة', 'Wallet report'), R, y, 46, '#111', 700);
+  if (sp) txt(L(`من ${dateAr(sp.from, LD)} إلى ${dateAr(sp.to, LD)} · ${daysTxt(sp.days)}`, `${dateAr(sp.from, LD)} – ${dateAr(sp.to, LD)} · ${daysTxt(sp.days)}`), R, y + 44, 24, '#666');
+  y += 84;
+  // الملخص: ثلاث بطاقات
+  const gap = 24, bw = (R - M - gap * 2) / 3, bh = 150;
+  [[L('الأساس', 'Base'), t.base, '#157F50', '#EAF6EF'], [L('المصروف', 'Spent'), t.spent, '#BF3D35', '#FCEDEC'], [t.left < 0 ? L('تجاوزت الأساس', 'Over the base') : L('المتبقي', 'Left'), Math.abs(t.left), t.left < 0 ? '#BF3D35' : '#0F3D2E', '#F6F1E4']].forEach(([lb, v, col, bg], i) => {
+    const xr = R - i * (bw + gap); box(xr - bw, y, bw, bh, 22, bg);
+    txt(lb, xr - 24, y + 46, 24, '#555');
+    txt(fit(fmt(v, cur), 40, 700, bw - 48), xr - 24, y + 108, 40, col, 700);
+  });
+  y += bh + 34;
+  pbar(R, y, R - M, 22, t.pct, t.pct >= 100 ? '#BF3D35' : t.pct >= 85 ? '#D88A1F' : '#1E8A5A');
+  y += 58; txt(L(`صرفت ${Math.round(t.pct)}% من الأساس`, `You spent ${Math.round(t.pct)}% of the base`), R, y, 24, '#333', 700);
+  if (sp && t.spent > 0){ const avg = t.spent / sp.days; txt(L(`متوسط الصرف: ${fmt(avg, cur)} باليوم`, `Average: ${fmt(avg, cur)} a day`), M, y, 24, '#333', 400, 'left'); }
+  y += 10;
+  // على شو صرفت
+  if (gs.length){
+    heading(L('على شو صرفت', 'Where the money went'), L(`${gs.length} بنود`, `${gs.length} items`));
+    table([{h:'#', w:.45}, {h:L('البند', 'Item'), w:2.4, bold:true}, {h:L('المرات', 'Times'), w:.9}, {h:L('المبلغ', 'Amount'), w:1.6, bold:true},
+      {h:L('النسبة', 'Share'), w:2.2, draw:(r, x, cw, yy, rh) => { pbar(x - 14, yy + rh / 2 - 8, cw - 110, 16, r._p, '#C39A44'); txt(Math.round(r._p) + '%', x - cw + 14, yy + 39, 23, '#555', 700, 'left'); }}],
+      gs.map((g, i) => { const r = [i + 1, g.name, WAL.times(g.n), fmt(g.a, cur), '']; r._p = t.spent ? g.a / t.spent * 100 : 0; return r; })
+        .concat([Object.assign(['', L('المجموع', 'Total'), '', fmt(t.spent, cur), '100%'], {_total:true})]));
+  }
+  // المبالغ اللي إجت
+  const ins = WAL.moves(w).filter(m => m.t === 'in').sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.at || 0) - (b.at || 0));
+  if (ins.length){
+    heading(L('المبالغ اللي إجتني (الأساس)', 'Money received (base)'));
+    table([{h:'#', w:.45}, {h:L('التاريخ', 'Date'), w:1.7}, {h:L('من وين', 'From'), w:3}, {h:L('المبلغ', 'Amount'), w:1.8, bold:true, color:() => '#157F50'}],
+      ins.map((m, i) => [i + 1, dateAr(m.d, LD), (m.n || '').trim() || '—', fmt(m.a, cur)])
+        .concat(ins.length > 1 ? [Object.assign(['', '', L('المجموع', 'Total'), fmt(t.base, cur)], {_total:true})] : []));
+  }
+  // سجل المصاريف
+  const outs = WAL.moves(w).filter(m => m.t === 'out').sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.at || 0) - (b.at || 0));
+  if (outs.length){
+    heading(L('سجل المصاريف بالتفصيل', 'Every expense in detail'), L(`${outs.length} مصروف`, `${outs.length} expenses`));
+    table([{h:'#', w:.45}, {h:L('التاريخ', 'Date'), w:3.2}, {h:L('على شو', 'On what'), w:1.9}, {h:L('المبلغ', 'Amount'), w:1.6, bold:true, color:() => '#BF3D35'}],
+      outs.map((m, i) => [i + 1, WAL.when(m, true), (m.n || '').trim() || WAL.noName(), fmt(m.a, cur)])
+        .concat([Object.assign(['', '', L('المجموع', 'Total'), fmt(t.spent, cur)], {_total:true})]));
+  }
+  y += 50; ensure(110); line(M, y, R, y, '#ddd', 1);
+  txt(L('صدر هذا التقرير من تطبيق دلي · تطوير علي حسن الدلي', 'Generated by Daly · developed by Ali Hasan Al-Dalli'), R, y + 36, 20, '#777');
+  txt(L(`كل المبالغ بعملة المحفظة: ${CUR[cur].name}`, `All amounts in the wallet currency: ${CUR[cur].name}`), R, y + 66, 18, '#999');
+  pages.forEach((cv, i) => { const cc = cv.getContext('2d'); cc.font = `400 20px ${FONT}`; cc.fillStyle = '#999'; cc.textAlign = 'center'; cc.direction = 'ltr'; cc.fillText(`${i + 1} / ${pages.length}`, W / 2, H - 40); });
+  return pagesToPDF(pages);
+}
+
+const WALACT = {
+  walSheet: el => { const t = el.dataset.t, id = el.dataset.id; if (sheetOpen) closeSheet(() => walSheet(t, id)); else walSheet(t, id); },
+  walPlus: () => closeSheet(() => { if (route().name === 'wal') walSheet('out'); else { location.hash = '#/wal'; setTimeout(() => walSheet('out'), 150); } }),
+  walDel: async el => {
+    const w = WAL.get(); if (!w) return; const id = el.dataset.id;
+    closeSheet(async () => {
+      if (!await confirmBox(L('حذف الحركة؟', 'Delete entry?'), L('بتنشال من المحفظة وبيتعدّل الحساب.', 'It is removed and the totals update.'), L('حذف', 'Delete'), true)) return;
+      const cw = WAL.get(); if (!cw) return;
+      save('wal', Object.assign({}, cw, {moves:(cw.moves || []).filter(x => x.id !== id)}));
+      try{ SND.play('tick'); }catch(e){} toast(L('انحذفت الحركة', 'Entry deleted')); render();
+    });
+  },
+  walPDF: async () => {
+    const w = WAL.get(); if (!w || !(w.moves || []).length) return;
+    toast(L('عم جهّز التقرير…', 'Preparing the report…'));
+    try{ const blob = await buildWalPDF(w); deliverPDF(blob, I18N.tr(`دلي - تقرير المحفظة - ${today()}.pdf`).replace(/[\\/:*?"<>|]/g, '-')); }
+    catch(e){ console.error(e); toast(L('تعذّر تجهيز الملف', 'Could not create the file')); }
+  },
+  walOpts: () => {
+    const w = WAL.get(); if (!w) return; const st = {cur:w.cur};
+    openSheet(`<h3>${L('خيارات المحفظة', 'Wallet options')}</h3><p class="sub">${L(`${(w.moves || []).length} حركة مسجّلة`, `${(w.moves || []).length} entries`)}</p>
+      <form data-form="walCur" novalidate><div class="field"><span>${L('عملة المحفظة', 'Wallet currency')}</span>${curSeg(st.cur)}</div>
+        <p class="hint">${L('تغيير العملة بيغيّر الرمز بس، الأرقام ما بتتحوّل.', 'This changes the label only; numbers are not converted.')}</p>
+        <button class="btn block" type="submit">${L('حفظ العملة', 'Save currency')}</button></form>
+      <div class="plus-opts" style="margin-top:16px">
+        <button class="popt" data-act="walReset"><span class="pi" style="background:var(--brass-soft);color:var(--brass-ink)">${icon('cycle')}</span><span class="pm"><b>${L('ابدأ من جديد', 'Start over')}</b><span>${L('تصفير المحفظة، وفيك ترجعها بعدين', 'Clear the wallet; you can restore it later')}</span></span></button>
+        ${w.prev ? `<button class="popt" data-act="walUndo"><span class="pi" style="background:var(--in-soft);color:var(--in)">${icon('restore')}</span><span class="pm"><b>${L('استرجاع المحفظة السابقة', 'Restore the previous wallet')}</b><span>${L('ترجع الحركات اللي انمسحت', 'Brings back the cleared entries')}</span></span></button>` : ''}
+      </div>`, el => { el.querySelector('form').__st = st; bindSegs(el, st); });
+  },
+  walReset: () => closeSheet(async () => {
+    const w = WAL.get(); if (!w) return;
+    if (!await confirmBox(L('تبدأ من جديد؟', 'Start over?'), L('بتنمسح كل الحركات وبيصير الأساس صفر. فيك ترجعها من «خيارات المحفظة».', 'All entries are cleared and the base goes to zero. You can restore them from Wallet options.'), L('ابدأ من جديد', 'Start over'), true)) return;
+    save('wal', Object.assign({}, w, {moves:[], prev:{moves:w.moves || [], at:Date.now()}}));
+    try{ SND.play('gather'); }catch(e){} toast(L('صارت المحفظة جديدة', 'Wallet cleared')); render();
+  }),
+  walUndo: () => { const run = () => { const w = WAL.get(); if (!w || !w.prev) return;
+      save('wal', Object.assign({}, w, {moves:(w.prev.moves || []).concat(w.moves || []), prev:null}));
+      try{ SND.play('gather'); }catch(e){} toast(L('رجعت المحفظة السابقة', 'Previous wallet restored')); render(); };
+    if (sheetOpen) closeSheet(run); else run(); }
+};
+const WALFORMS = {
+  wal: f => {
+    const st = f.__st, err = $('#wl-err'); if (!st) return; err.textContent = '';
+    const old = WAL.get(), cur = old ? old.cur : st.cur, dec = CUR[cur].d;
+    const a = toNum($('#wl-a').value), n = $('#wl-n').value.trim().replace(/\s+/g, ' '), out = st.t === 'out';
+    if (!(a > 0)){ err.textContent = L('اكتب المبلغ.', 'Enter the amount.'); $('#wl-a').focus(); return; }
+    if (out && !n){ err.textContent = L('اكتب على شو صرفت (مثلاً: غاز).', 'Write what you spent it on (e.g. gas).'); $('#wl-n').focus(); return; }
+    let d, e = null;
+    if (out && st.dm === 'range'){
+      d = $('#wl-f').value; e = $('#wl-e').value;
+      if (!d || !e){ err.textContent = L('اختر بداية الفترة ونهايتها.', 'Pick the start and end of the period.'); return; }
+      if (e < d){ err.textContent = L('نهاية الفترة لازم تكون بعد بدايتها.', 'The end must be after the start.'); return; }
+      if (e === d) e = null;
+    } else d = $('#wl-d').value || today();
+    const id = f.dataset.id, base = old || {id:'main', cur, moves:[], createdAt:Date.now()};
+    const prevM = id ? (base.moves || []).find(x => x.id === id) : null;
+    const mv = {id:id || uid(), t:out ? 'out' : 'in', a:round(a, dec), d, n, at:prevM ? (prevM.at || Date.now()) : Date.now()}; if (e) mv.e = e;
+    const moves = id ? (base.moves || []).map(x => x.id === id ? mv : x) : (base.moves || []).concat(mv);
+    save('wal', Object.assign({}, base, {moves}));
+    try{ SND.play(out ? 'coin' : 'add'); }catch(x){}
+    const left = WAL.totals({moves}).left;
+    closeSheet(() => { if (route().name !== 'wal') go('#/wal'); else render();
+      toast(id ? L('انحفظ التعديل', 'Saved') : out ? L(`انسجّل · باقي معك ${fmt(left, cur)}`, `Logged · ${fmt(left, cur)} left`) : L(`انضاف للأساس · صار معك ${fmt(left, cur)}`, `Added · you now have ${fmt(left, cur)}`)); });
+  },
+  walCur: f => { const w = WAL.get(), st = f.__st; if (!w || !st) return; save('wal', Object.assign({}, w, {cur:st.cur})); closeSheet(() => { render(); toast(L('انحفظت العملة', 'Currency saved')); }); }
+};
+
+/* =====================================================
    🛡️ درع الليرة
    ===================================================== */
 const SHD = {
@@ -4802,7 +5139,8 @@ const GUIDE = `دليل استخدام موقع «دلي» (دفتر ديون). 
 [debt] صفحة الدين: المبلغ الأصلي والمدفوع والمتبقي، أزرار «سداد جزء» و«خصم جزء» و«زيادة» و«تسجيل سداد كامل المبلغ»، «صور وإيصالات» لإرفاق صورة وصل، تعديل الدين، حذفه (ينتقل للسلة). الدين بالليرة تظهر تحته بطاقة «درع الليرة».
 [trash] سلة المحذوفات (من حسابي): المحذوفات تبقى 30 يوماً، ويمكن «استرجاع» عنصر أو «استرجاع الكل» أو «حذف الكل نهائياً». للتقسيط والجمعيات سلة خاصة داخل كل منهما.
 [report] الجرد الكامل: ملخص كل الديون حسب العملة مع ملف PDF. وفي حسابي أيضاً «تنزيل نسخة Excel» (CSV).
-[tools] الأدوات: الصرف، التقسيط، الجمعيات، الميزانية، السندات، درع الليرة، المساعد الذكي.
+[tools] الأدوات: الصرف، التقسيط، الجمعيات، الميزانية، محفظتي، السندات، درع الليرة، المساعد الذكي.
+[wal] محفظتي: أداة مستقلة عن الميزانية. محفظة وحدة: «إجاني» يضيف مبلغاً للأساس (مع «من وين» اختياري)، و«صرفت» يسجّل مصروفاً بكتابة حرة (على شو صرفت) بيوم واحد أو «خلال فترة» من تاريخ لتاريخ. تعرض الأساس والمصروف والمتبقي، ومتوسط الصرف باليوم وكم يكفي الباقي، و«على شو صرفت» (يجمع البنود المتشابهة بالاسم مع نسبتها)، والسجل (اضغط أي حركة لتعديلها أو حذفها). زر «تقرير PDF مرتب». «خيارات المحفظة»: العملة، «ابدأ من جديد» مع إمكانية الاسترجاع. ومن زر + خيار «محفظتي».
 [sanad] السندات: أداة مستقلة عن الديون. سند جديد: النوع (سند قبض = إثبات استلام مبلغ، سند دين = إقرار بدين مع تاريخ سداد اختياري، سند أمانة = مبلغ محفوظ يُعاد عند الطلب وعدم إعادته قد يصبح قضية خيانة أمانة)، العملة، المبلغ (يُكتب بالحروف تلقائياً)، اسم الطرفين ورقم الهوية اختياري، التاريخ، السبب، المكان، شاهدان اختياريان. صفحة السند: معاينة، توقيع كل طرف بإصبعه على الجوال، «تنزيل PDF» و«صورة للواتساب»، رمز QR ورمز تحقق، وتسجيل «مسدَّد» أو «أُعيدت الأمانة». للحجية الكاملة يُطبع ويوقَّع باليد.
 [convert] الصرف: تحويل بين الدولار والليرة واليورو والدينار بسعر السوق مع مصدره ووقته.
 [inst] التقسيط: منفصل عن الديون. تبويبان: «لي · عملائي» و«عليّ · أقساطي». تقسيط جديد: الاسم، البضاعة، المبلغ الكلي، دفعة أولى اختيارية، عدد الأقساط الشهرية، موعد أول قسط، مع معاينة فورية. اضغط أي قسط لتسجيل استلامه أو دفعه أو إلغاء التسجيل أو تعديل مبلغه وموعده. تعديل الخطة يحتفظ بالأقساط المدفوعة. تذكير واتساب للعميل.
@@ -4821,6 +5159,7 @@ const AI_LINKS = {
   inst:['#/inst', 'التقسيط', 'Instalments'], instnew:['#/instf/new', 'تقسيط جديد', 'New plan'],
   jam:['#/jam', 'الجمعيات', 'Circles'], jamnew:['#/jamf/new', 'جمعية جديدة', 'New circle'],
   bud:['#/bud', 'الميزانية', 'Budget'], budnew:['#/budf', 'إعداد الميزانية', 'Set up budget'],
+  wal:['#/wal', 'محفظتي', 'My wallet'],
   sanad:['#/sanad', 'السندات', 'Vouchers'], sanadnew:['#/sanadf/new', 'سند جديد', 'New voucher'],
   shield:['#/shield', 'درع الليرة', 'Lira shield'], alerts:['#/alerts', 'التنبيهات', 'Alerts'],
   settings:['#/settings', 'حسابي', 'Account'], trash:['#/trash', 'سلة المحذوفات', 'Trash'], report:['#/report', 'الجرد الكامل', 'Full summary'],
@@ -4910,6 +5249,7 @@ function aiContext(){
   try{
     const ins = wList('inst'); if (ins.length) ctx.instalments = ins.map(x => { const nx = INST.next(x); return {name:x.name, dir:x.dir || 'in', item:x.item || undefined, cur:x.cur, total:x.total, left:INST.rem(x), next:nx ? {due:nx.due, amount:nx.a} : undefined, late:INST.late(x) || undefined}; });
     const js = wList('jam'); if (js.length) ctx.savings_circles = js.map(j => ({name:j.name, cur:j.cur, monthly:j.amount, members:j.members.map(m => m.name + (m.me ? ' (me)' : '')), start:j.start, receiver_this_month:(JAM.receiver(j, JAM.idx(j)) || {}).name, unpaid_this_month:JAM.state(j) === 'run' ? JAM.unpaid(j, thisYM()).map(m => m.name) : undefined}));
+    const wl = WAL.get(); if (wl && (wl.moves || []).length){ const x = WAL.totals(wl); ctx.wallet = {cur:wl.cur, base:round(x.base, 2), spent:round(x.spent, 2), left:round(x.left, 2), by_item:WAL.groups(wl).map(g => ({item:g.name, amount:round(g.a, 2), times:g.n}))}; }
     const b = S.bud[thisYM()]; if (b){ const x = BUD.totals(b); ctx.budget_this_month = {cur:b.cur, income:x.income, spent:round(x.spent, 2), left:round(x.left, 2), envelopes:BUD.rows(b).map(e => ({name:e.name, plan:round(e.a, 2), spent:round(e.spent, 2)}))}; }
   }catch(e){}
   return JSON.stringify(ctx);
@@ -5580,7 +5920,7 @@ const SACT = {
 };
 const SFORMS = { sanad: f => submitSanad(f) };
 
-Object.assign(ACT, WACT, AIACT, SACT); Object.assign(FORMS, WFORMS, AIFORMS, SFORMS);
+Object.assign(ACT, WACT, AIACT, SACT, WALACT); Object.assign(FORMS, WFORMS, AIFORMS, SFORMS, WALFORMS);
 
 function purgeOldTrash(){
   const lim = Date.now() - TRASH_DAYS * 864e5;
@@ -5589,7 +5929,7 @@ function purgeOldTrash(){
 }
 function onUser(u){
   if (unsubData){ unsubData(); unsubData = null; }
-  S.people = {}; S.debts = {}; S.inst = {}; S.jam = {}; S.bud = {}; S.sanad = {}; S.loaded = {people:false, debts:false, inst:false, jam:false, bud:false, sanad:false};
+  S.people = {}; S.debts = {}; S.inst = {}; S.jam = {}; S.bud = {}; S.sanad = {}; S.wal = {}; S.loaded = {people:false, debts:false, inst:false, jam:false, bud:false, sanad:false, wal:false};
   closeSheet();
   if (u && !u.name && pendingName) u.name = pendingName;
   S.user = u;
